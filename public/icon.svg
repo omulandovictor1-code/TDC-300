@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="TDC 300 by Teacher Omulando">
+  <rect width="512" height="512" rx="96" fill="#14362b" />
+  <rect x="28" y="28" width="456" height="456" rx="72" fill="none" stroke="#c87d28" stroke-width="10" stroke-opacity="0.7" />
+  <!-- Open book emblem -->
+  <path
+    d="M126 168c0-11 9-20 20-20 44 0 82 14 110 38 28-24 66-38 110-38 11 0 20 9 20 20v134c0 10-8 19-18 19-40 1-76 14-104 34a14 14 0 0 1-16 0c-28-20-64-33-104-34-10 0-18-9-18-19V168z"
+    fill="#f8f7f3"
+  />
+  <path d="M256 186v168" stroke="#14362b" stroke-width="10" stroke-linecap="round" />
+  <path d="M164 198h62M164 232h62M164 266h46" stroke="#14362b" stroke-width="10" stroke-linecap="round" stroke-opacity="0.35" />
+  <path d="M286 198h62M286 232h62M286 266h46" stroke="#c87d28" stroke-width="10" stroke-linecap="round" />
+  <!-- TDC 300 scholarly ribbon -->
+  <rect x="132" y="378" width="248" height="58" rx="14" fill="#c87d28" />
+  <text
+    x="256"
+    y="418"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-size="38"
+    font-weight="800"
+    letter-spacing="3"
+    fill="#ffffff"
+  >TDC 300</text>
+</svg>

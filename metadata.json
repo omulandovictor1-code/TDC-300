@@ -1,0 +1,6 @@
+{
+  "name": "TDC 300 by Teacher Omulando",
+  "description": "Topical online assessment and auto-marking portal for TDC 300 Educational Technology & Media.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

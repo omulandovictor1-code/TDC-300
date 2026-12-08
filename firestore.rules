@@ -1,0 +1,590 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function hasTokenEmail() {
+      return isSignedIn()
+        && ('email' in request.auth.token)
+        && request.auth.token.email is string;
+    }
+
+    function hasVerifiedTokenEmail() {
+      return isEmailVerified()
+        && ('email' in request.auth.token)
+        && request.auth.token.email is string;
+    }
+
+    function isOwner(userId) {
+      return isEmailVerified() && request.auth.uid == userId;
+    }
+
+    function isSuperAdmin() {
+      return hasVerifiedTokenEmail() &&
+        request.auth.token.email.lower() == 'omulandovictor1@gmail.com';
+    }
+
+    function isAuthorizedTeacher() {
+      return isSuperAdmin() || (
+        isEmailVerified() &&
+        exists(/databases/$(database)/documents/teacherDirectory/$(request.auth.uid))
+      );
+    }
+
+    function isAllowedTopicId(topicId) {
+      return topicId in [
+        'topic1',
+        'topic2',
+        'topic4_5',
+        'topic6_7_8',
+        'past_mixed',
+        'past_2022_2023',
+        'past_2023_2024',
+        'past_2024_2025'
+      ];
+    }
+
+    function isValidStudentProfile(data) {
+      return data.keys().hasAll(['uid', 'name', 'phone', 'email', 'completedTopicIds', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'name', 'phone', 'email', 'completedTopicIds', 'approvedRedoTopicIds',
+          'autoVerified', 'verificationCode', 'verifiedThrough', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.completedTopicIds is list
+        && data.completedTopicIds.size() <= 4
+        && data.completedTopicIds.hasOnly(['topic1', 'topic2', 'topic4_5', 'topic6_7_8'])
+        && (
+          !('approvedRedoTopicIds' in data) || (
+            data.approvedRedoTopicIds is list
+            && data.approvedRedoTopicIds.size() <= 8
+            && data.approvedRedoTopicIds.hasOnly([
+              'topic1', 'topic2', 'topic4_5', 'topic6_7_8',
+              'past_mixed', 'past_2022_2023', 'past_2023_2024', 'past_2024_2025'
+            ])
+          )
+        )
+        && (!('autoVerified' in data) || data.autoVerified is bool)
+        && (!('verificationCode' in data) || (data.verificationCode is string && data.verificationCode.size() >= 4 && data.verificationCode.size() <= 40))
+        && (!('verifiedThrough' in data) || (data.verifiedThrough is string && data.verifiedThrough.size() >= 5 && data.verifiedThrough.size() <= 160))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isAllowedFeedbackCategory(cat) {
+      return cat in ['general', 'notes', 'topic1', 'topic2', 'topic4_5', 'topic6_7_8', 'technical'];
+    }
+
+    function isValidFeedbackEntry(data) {
+      return data.keys().hasAll([
+          'uid', 'studentName', 'studentEmail', 'category', 'rating',
+          'message', 'teacherReply', 'repliedAtMs', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'studentName', 'studentEmail', 'category', 'rating',
+          'message', 'teacherReply', 'repliedAtMs', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 120
+        && data.studentEmail is string && data.studentEmail.size() >= 5 && data.studentEmail.size() <= 160
+        && isAllowedFeedbackCategory(data.category)
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 1000
+        && data.teacherReply is string && data.teacherReply.size() <= 1000
+        && data.repliedAtMs is int && data.repliedAtMs >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTopicDraft(data, topicId) {
+      return data.keys().hasAll(['uid', 'topicId', 'answers', 'timerSeconds', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'topicId', 'answers', 'timerSeconds', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && isAllowedTopicId(data.topicId)
+        && data.topicId == topicId
+        && data.answers is map
+        && data.answers.keys().size() <= 20
+        && data.timerSeconds is int
+        && data.timerSeconds >= 0 && data.timerSeconds <= 5400
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSubmission(data) {
+      return data.keys().hasAll([
+          'uid', 'studentName', 'studentPhone', 'studentEmail',
+          'topicId', 'topicCode', 'topicTitle',
+          'earnedMarks', 'totalMarks', 'percentage', 'violationCount',
+          'emailDispatched', 'questionResults', 'submittedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'studentName', 'studentPhone', 'studentEmail',
+          'topicId', 'topicCode', 'topicTitle',
+          'earnedMarks', 'totalMarks', 'percentage', 'violationCount',
+          'emailDispatched', 'resultsReleased', 'resultEmailSent',
+          'resultEmailSentAtMs', 'resultEmailChannel',
+          'teacherComment', 'analyzedAtMs',
+          'questionResults', 'submittedAt', 'submittedAtMs'
+        ])
+        && isValidId(data.uid)
+        && data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 120
+        && data.studentPhone is string && data.studentPhone.size() <= 30
+        && data.studentEmail is string && data.studentEmail.size() >= 5 && data.studentEmail.size() <= 160
+        && isAllowedTopicId(data.topicId)
+        && data.topicCode is string && data.topicCode.size() >= 1 && data.topicCode.size() <= 40
+        && data.topicTitle is string && data.topicTitle.size() >= 1 && data.topicTitle.size() <= 160
+        && data.earnedMarks is int && data.earnedMarks >= 0 && data.earnedMarks <= 500
+        && data.totalMarks is int && data.totalMarks >= 1 && data.totalMarks <= 500
+        && data.earnedMarks <= data.totalMarks
+        && data.percentage is int && data.percentage >= 0 && data.percentage <= 100
+        && data.violationCount is int && data.violationCount >= 0 && data.violationCount <= 10
+        && data.emailDispatched is bool
+        && (!('resultsReleased' in data) || data.resultsReleased is bool)
+        && (!('resultEmailSent' in data) || data.resultEmailSent is bool)
+        && (!('resultEmailSentAtMs' in data) || (data.resultEmailSentAtMs is int && data.resultEmailSentAtMs >= 0))
+        && (!('resultEmailChannel' in data) || data.resultEmailChannel in ['', 'gmail', 'smtp'])
+        && (!('teacherComment' in data) || (data.teacherComment is string && data.teacherComment.size() <= 1000))
+        && (!('analyzedAtMs' in data) || (data.analyzedAtMs is int && data.analyzedAtMs >= 0))
+        && (!('submittedAtMs' in data) || (data.submittedAtMs is int && data.submittedAtMs >= 0))
+        && data.questionResults is list
+        && data.questionResults.size() >= 1 && data.questionResults.size() <= 50
+        && data.questionResults[0] is map
+        && data.submittedAt is timestamp;
+    }
+
+    function isValidRedoRequest(data) {
+      return data.keys().hasAll([
+          'uid', 'studentName', 'studentEmail', 'topicId', 'topicCode',
+          'reason', 'status', 'teacherNote', 'resolvedAtMs', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'studentName', 'studentEmail', 'topicId', 'topicCode',
+          'reason', 'status', 'teacherNote', 'resolvedAtMs', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 120
+        && data.studentEmail is string && data.studentEmail.size() >= 5 && data.studentEmail.size() <= 160
+        && isAllowedTopicId(data.topicId)
+        && data.topicCode is string && data.topicCode.size() >= 1 && data.topicCode.size() <= 60
+        && data.reason is string && data.reason.size() >= 5 && data.reason.size() <= 500
+        && data.status in ['pending', 'approved', 'rejected']
+        && data.teacherNote is string && data.teacherNote.size() <= 500
+        && data.resolvedAtMs is int && data.resolvedAtMs >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRosterInvite(data) {
+      return data.keys().hasAll(['role', 'fullName', 'email', 'phone', 'invitedByEmail', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['role', 'fullName', 'email', 'phone', 'invitedByEmail', 'status', 'createdAt', 'updatedAt'])
+        && data.role in ['student', 'teacher']
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30
+        && data.invitedByEmail is string && data.invitedByEmail.size() >= 5 && data.invitedByEmail.size() <= 160
+        && data.status in ['invited', 'joined']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTeacherDirectory(data) {
+      return data.keys().hasAll(['uid', 'inviteId', 'name', 'email', 'phone', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'inviteId', 'name', 'email', 'phone', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && isValidId(data.inviteId)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminSecurity(data) {
+      return data.keys().hasAll(['uid', 'salt', 'passwordHash', 'iterations', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'salt', 'passwordHash', 'iterations', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.salt is string && data.salt.size() >= 16 && data.salt.size() <= 128
+        && data.passwordHash is string && data.passwordHash.size() >= 32 && data.passwordHash.size() <= 256
+        && data.iterations is int && data.iterations >= 100000 && data.iterations <= 500000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVerificationRequest(data) {
+      return data.keys().hasAll([
+          'uid', 'requesterName', 'requesterEmail', 'requesterPhone', 'requesterRole',
+          'verificationCode', 'status', 'requestedAtMs', 'sentAtMs', 'sentChannel',
+          'sentToRequester', 'sentCopyToTeacher', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'requesterName', 'requesterEmail', 'requesterPhone', 'requesterRole',
+          'verificationCode', 'status', 'requestedAtMs', 'sentAtMs', 'sentChannel',
+          'sentToRequester', 'sentCopyToTeacher', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.requesterName is string && data.requesterName.size() >= 2 && data.requesterName.size() <= 120
+        && data.requesterEmail is string && data.requesterEmail.size() >= 5 && data.requesterEmail.size() <= 160
+        && data.requesterPhone is string && data.requesterPhone.size() <= 30
+        && data.requesterRole in ['student', 'teacher']
+        && data.verificationCode is string && data.verificationCode.size() >= 4 && data.verificationCode.size() <= 40
+        && data.status in ['pending', 'sent']
+        && data.requestedAtMs is int && data.requestedAtMs >= 0
+        && data.sentAtMs is int && data.sentAtMs >= 0
+        && data.sentChannel in ['', 'gmail', 'smtp']
+        && data.sentToRequester is bool
+        && data.sentCopyToTeacher is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /admins/{userId} {
+      allow get, list, create, update, delete: if false;
+    }
+
+    match /adminSecurity/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId) && isSuperAdmin();
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isSuperAdmin()
+        && isValidAdminSecurity(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isSuperAdmin()
+        && isValidAdminSecurity(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['salt', 'passwordHash', 'iterations', 'updatedAt']);
+
+      allow delete: if false;
+    }
+
+    match /students/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAuthorizedTeacher());
+      allow list: if isAuthorizedTeacher();
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && hasVerifiedTokenEmail()
+        && isValidStudentProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().email.lower() == request.auth.token.email.lower()
+        && (!('approvedRedoTopicIds' in incoming()) || incoming().approvedRedoTopicIds.size() == 0)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isValidStudentProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAuthorizedTeacher()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['approvedRedoTopicIds', 'updatedAt'])
+          ) || (
+            isOwner(userId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'phone', 'completedTopicIds', 'approvedRedoTopicIds',
+              'autoVerified', 'verificationCode', 'verifiedThrough', 'updatedAt'
+            ])
+            && (
+              !incoming().diff(existing()).affectedKeys().hasAny(['approvedRedoTopicIds']) || (
+                ('approvedRedoTopicIds' in existing())
+                && incoming().approvedRedoTopicIds.size() <= existing().approvedRedoTopicIds.size()
+                && existing().approvedRedoTopicIds.hasAll(incoming().approvedRedoTopicIds)
+              )
+            )
+          )
+        );
+
+      allow delete: if false;
+
+      match /drafts/{topicId} {
+        allow get: if isValidId(userId) && isAllowedTopicId(topicId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/students/$(userId));
+
+        allow list: if isOwner(userId);
+
+        allow create, update: if isValidId(userId) && isAllowedTopicId(topicId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/students/$(userId))
+          && isValidTopicDraft(incoming(), topicId)
+          && incoming().updatedAt == request.time;
+
+        allow delete: if isValidId(userId) && isAllowedTopicId(topicId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/students/$(userId));
+      }
+    }
+
+    match /submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isEmailVerified()
+        && (isAuthorizedTeacher() || resource.data.uid == request.auth.uid);
+
+      allow list: if isEmailVerified()
+        && (isAuthorizedTeacher() || resource.data.uid == request.auth.uid);
+
+      allow create: if isValidId(submissionId)
+        && hasVerifiedTokenEmail()
+        && isValidSubmission(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().studentEmail.lower() == request.auth.token.email.lower()
+        && incoming().studentPhone.size() >= 7
+        && (!('resultsReleased' in incoming()) || incoming().resultsReleased == false)
+        && (!('resultEmailSent' in incoming()) || incoming().resultEmailSent == false)
+        && (!('resultEmailSentAtMs' in incoming()) || incoming().resultEmailSentAtMs == 0)
+        && (!('resultEmailChannel' in incoming()) || incoming().resultEmailChannel == '')
+        && (!('teacherComment' in incoming()) || incoming().teacherComment == '')
+        && (!('analyzedAtMs' in incoming()) || incoming().analyzedAtMs == 0)
+        && (!('submittedAtMs' in incoming()))
+        && incoming().submittedAt == request.time
+        && exists(/databases/$(database)/documents/students/$(request.auth.uid));
+
+      allow update: if isValidId(submissionId)
+        && isEmailVerified()
+        && isValidSubmission(incoming())
+        && incoming().uid == existing().uid
+        && incoming().studentEmail == existing().studentEmail
+        && incoming().submittedAt == existing().submittedAt
+        && (
+          (
+            isAuthorizedTeacher()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'resultsReleased', 'resultEmailSent', 'resultEmailSentAtMs', 'resultEmailChannel',
+              'teacherComment', 'analyzedAtMs',
+              'earnedMarks', 'percentage', 'questionResults', 'emailDispatched'
+            ])
+          ) || (
+            existing().uid == request.auth.uid
+            && existing().emailDispatched == false
+            && incoming().emailDispatched == true
+            && incoming().diff(existing()).affectedKeys().hasOnly(['emailDispatched'])
+          )
+        );
+
+      allow delete: if isValidId(submissionId) && isSuperAdmin();
+    }
+
+    match /redoRequests/{requestId} {
+      allow get: if isValidId(requestId) && isEmailVerified()
+        && (isAuthorizedTeacher() || resource.data.uid == request.auth.uid);
+
+      allow list: if isEmailVerified()
+        && (isAuthorizedTeacher() || resource.data.uid == request.auth.uid);
+
+      allow create: if isValidId(requestId)
+        && hasVerifiedTokenEmail()
+        && isValidRedoRequest(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().studentEmail.lower() == request.auth.token.email.lower()
+        && incoming().status == 'pending'
+        && incoming().teacherNote == ''
+        && incoming().resolvedAtMs == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/students/$(request.auth.uid));
+
+      allow update: if isValidId(requestId)
+        && isAuthorizedTeacher()
+        && isValidRedoRequest(incoming())
+        && incoming().uid == existing().uid
+        && incoming().studentName == existing().studentName
+        && incoming().studentEmail == existing().studentEmail
+        && incoming().topicId == existing().topicId
+        && incoming().topicCode == existing().topicCode
+        && incoming().reason == existing().reason
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'teacherNote', 'resolvedAtMs', 'updatedAt']);
+
+      allow delete: if isValidId(requestId) && isSuperAdmin();
+    }
+
+    match /rosterInvites/{inviteId} {
+      allow get: if isValidId(inviteId) && hasVerifiedTokenEmail()
+        && (isAuthorizedTeacher() || resource.data.email.lower() == request.auth.token.email.lower());
+
+      allow list: if hasVerifiedTokenEmail()
+        && (isAuthorizedTeacher() || resource.data.email.lower() == request.auth.token.email.lower());
+
+      allow create: if isValidId(inviteId)
+        && hasVerifiedTokenEmail()
+        && isValidRosterInvite(incoming())
+        && incoming().status == 'invited'
+        && incoming().invitedByEmail.lower() == request.auth.token.email.lower()
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isSuperAdmin() || (isAuthorizedTeacher() && incoming().role == 'student')
+        );
+
+      allow update: if isValidId(inviteId)
+        && hasVerifiedTokenEmail()
+        && isValidRosterInvite(incoming())
+        && incoming().email == existing().email
+        && incoming().invitedByEmail == existing().invitedByEmail
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isSuperAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'fullName', 'phone', 'status', 'updatedAt'])
+          ) || (
+            isAuthorizedTeacher()
+            && existing().role == 'student'
+            && incoming().role == 'student'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'status', 'updatedAt'])
+          ) || (
+            hasVerifiedTokenEmail()
+            && existing().email.lower() == request.auth.token.email.lower()
+            && existing().status == 'invited'
+            && incoming().status == 'joined'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(inviteId)
+        && (isSuperAdmin() || (isAuthorizedTeacher() && existing().role == 'student'));
+    }
+
+    match /teacherDirectory/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isSuperAdmin());
+      allow list: if isSuperAdmin();
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && hasVerifiedTokenEmail()
+        && isValidTeacherDirectory(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().email.lower() == request.auth.token.email.lower()
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/rosterInvites/$(incoming().inviteId))
+        && get(/databases/$(database)/documents/rosterInvites/$(incoming().inviteId)).data.role == 'teacher'
+        && get(/databases/$(database)/documents/rosterInvites/$(incoming().inviteId)).data.email.lower() == request.auth.token.email.lower();
+
+      allow update: if isValidId(userId)
+        && isSuperAdmin()
+        && isValidTeacherDirectory(incoming())
+        && incoming().uid == existing().uid
+        && incoming().inviteId == existing().inviteId
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isSuperAdmin();
+    }
+
+    match /feedback/{feedbackId} {
+      allow get: if isValidId(feedbackId) && isEmailVerified()
+        && (isAuthorizedTeacher() || resource.data.uid == request.auth.uid);
+
+      allow list: if isEmailVerified()
+        && (isAuthorizedTeacher() || resource.data.uid == request.auth.uid);
+
+      allow create: if isValidId(feedbackId)
+        && hasVerifiedTokenEmail()
+        && isValidFeedbackEntry(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().studentEmail.lower() == request.auth.token.email.lower()
+        && incoming().teacherReply == ''
+        && incoming().repliedAtMs == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/students/$(request.auth.uid));
+
+      allow update: if isValidId(feedbackId)
+        && isAuthorizedTeacher()
+        && isValidFeedbackEntry(incoming())
+        && incoming().uid == existing().uid
+        && incoming().studentEmail == existing().studentEmail
+        && incoming().studentName == existing().studentName
+        && incoming().category == existing().category
+        && incoming().rating == existing().rating
+        && incoming().message == existing().message
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['teacherReply', 'repliedAtMs', 'updatedAt']);
+
+      allow delete: if isValidId(feedbackId)
+        && (isSuperAdmin() || (isEmailVerified() && existing().uid == request.auth.uid));
+    }
+
+    match /verificationRequests/{requestId} {
+      allow get: if isValidId(requestId) && isSignedIn()
+        && (isAuthorizedTeacher() || resource.data.uid == request.auth.uid);
+
+      allow list: if isSignedIn()
+        && (isAuthorizedTeacher() || resource.data.uid == request.auth.uid);
+
+      allow create: if isValidId(requestId)
+        && hasTokenEmail()
+        && isValidVerificationRequest(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (
+            incoming().uid == request.auth.uid
+            && incoming().requesterEmail.lower() == request.auth.token.email.lower()
+            && (incoming().requesterRole == 'student' || isAuthorizedTeacher())
+            && incoming().status == 'pending'
+            && incoming().sentAtMs == 0
+            && incoming().sentChannel == ''
+            && incoming().sentToRequester == false
+            && incoming().sentCopyToTeacher == false
+          ) || (
+            isAuthorizedTeacher()
+          )
+        );
+
+      allow update: if isValidId(requestId)
+        && isAuthorizedTeacher()
+        && isValidVerificationRequest(incoming())
+        && incoming().uid == existing().uid
+        && incoming().requesterEmail == existing().requesterEmail
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'sentAtMs', 'sentChannel', 'sentToRequester', 'sentCopyToTeacher', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(requestId) && isSuperAdmin();
+    }
+  }
+}

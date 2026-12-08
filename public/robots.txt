@@ -1,0 +1,6 @@
+# Allow all search engines (Google, Bing, DuckDuckGo, Yahoo, Yandex, Baidu, etc.)
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://ais-pre-ysoepoofkm6qj6xjrb26o4-526668850489.europe-west1.run.app/sitemap.xml

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 Topic 1: Educational Technology and Communication</title>
+  <style>
+    /* =========================================================
+       BASE & LAYOUT STYLES
+    ========================================================== */
+    :root {
+      --primary: #14362b;
+      --secondary: #1f4e3e;
+      --accent: #c87d28;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --text: #1c2421;
+      --border: #dde2df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2.25rem 1.25rem; }
+    header .inner { max-width: 1000px; margin: 0 auto; }
+    header h1 { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    h2 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; margin-bottom: 1rem; font-size: 1.3rem; }
+    h3 { color: var(--secondary); margin: 1rem 0 0.4rem; font-size: 1.08rem; }
+    ul { margin-left: 1.35rem; margin-top: 0.35rem; }
+    @media (max-width: 640px) { header h1 { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header>
+    <div class="inner">
+      <p>TDC 300 Lecture Notes • Topic 1</p>
+      <h1>Educational Technology and Communication</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         1. COMMUNICATION & KEY ELEMENTS
+    ========================================================== -->
+    <section id="communication">
+      <h2>1. Communication, Elements &amp; Importance in Education</h2>
+      <p>Teaching and learning are fundamentally communication processes: <strong>Teacher → Message → Medium/Technology → Learner → Feedback</strong>. Communication is the process of creating, transmitting, receiving, interpreting, and responding to information, ideas, feelings, or meanings.</p>
+      <ul>
+        <li><strong>Key Elements:</strong> Sender/source, encoding, message, channel/medium, receiver, decoding, feedback, noise (physical, psychological, semantic, technical), and context.</li>
+        <li><strong>Importance:</strong> Facilitates knowledge transmission, promotes understanding, enables participation, supports instructions, facilitates assessment/feedback, boosts motivation, supports classroom management, develops social/critical thinking skills, and helps diagnose learner difficulties.</li>
+      </ul>
+    </section>
+
+    <!-- =========================================================
+         2. MODELS & THEORIES OF COMMUNICATION
+    ========================================================== -->
+    <section id="models-theories">
+      <h2>2. Models &amp; Theories of Communication</h2>
+      <ul>
+        <li><strong>Aristotle's Model:</strong> Speaker → Speech → Audience (Occasion &amp; Effect); simple one-way model with minimal feedback focus.</li>
+        <li><strong>Lasswell's Model:</strong> Who → Says What → In Which Channel → To Whom → With What Effect?</li>
+        <li><strong>Shannon &amp; Weaver Model:</strong> Information Source → Transmitter → Signal (with Noise) → Receiver → Destination.</li>
+        <li><strong>Berlo's SMCR Model:</strong> Source, Message (content, elements, treatment, structure, code), Channel (hearing, seeing, touching, smelling, tasting), and Receiver.</li>
+        <li><strong>Schramm's Interactive Model:</strong> Two-way feedback loop (Sender ↔ Message ↔ Receiver).</li>
+        <li><strong>Transactional Model:</strong> Simultaneous sending and receiving of verbal and non-verbal messages influenced by context, culture, and relationships.</li>
+        <li><strong>Theories:</strong> Transmission theory, interactional theory, transactional theory, and constructivist perspective (learners actively construct and negotiate meaning).</li>
+      </ul>
+    </section>
+
+    <!-- =========================================================
+         3. INSTRUCTIONAL COMMUNICATION & BARRIERS
+    ========================================================== -->
+    <section id="instructional-comm">
+      <h2>3. Instructional Communication, Types &amp; Barriers</h2>
+      <p><strong>Characteristics:</strong> Purposeful, clear, accurate, appropriate, interactive, feedback-oriented, learner-centred, flexible, motivating, and multimodal.</p>
+      <p><strong>Types:</strong> Verbal, written, non-verbal, visual, audio, audiovisual, digital/computer-mediated, synchronous (real-time), and asynchronous.</p>
+      <p><strong>Classroom Barriers:</strong> Physical, language, semantic, psychological, cultural, physiological, technological, information overload, lack of feedback, and poor listening.</p>
+    </section>
+
+    <!-- =========================================================
+         4. INSTRUCTIONAL TECHNOLOGY & EDUCATIONAL MEDIA
+    ========================================================== -->
+    <section id="tech-media">
+      <h2>4. Instructional Technology, Educational Media &amp; Selection</h2>
+      <p>Instructional technology is the systematic application of technological resources, processes, and principles to facilitate, improve, and evaluate learning—technology must serve pedagogy rather than be used for its own sake.</p>
+      <ul>
+        <li><strong>Classification of Media:</strong> Audio, visual, audiovisual, projected, non-projected, and digital/interactive media.</li>
+        <li><strong>Selection Principles:</strong> Learning objectives, learner characteristics, content, availability, cost, technical requirements, ease of use, time, accessibility, cultural appropriateness, accuracy, and interactivity.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
+```[cite: 18]
+
+---
+
+### 2. TDC 300 Topic 2: Visual Literacy
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 Topic 2: Visual Literacy</title>
+  <style>
+    /* =========================================================
+       BASE & LAYOUT STYLES
+    ========================================================== */
+    :root {
+      --primary: #14362b;
+      --secondary: #1f4e3e;
+      --accent: #c87d28;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --text: #1c2421;
+      --border: #dde2df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2.25rem 1.25rem; }
+    header .inner { max-width: 1000px; margin: 0 auto; }
+    header h1 { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    h2 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; margin-bottom: 1rem; font-size: 1.3rem; }
+    ul { margin-left: 1.35rem; margin-top: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    @media (max-width: 640px) { header h1 { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header>
+    <div class="inner">
+      <p>TDC 300 Lecture Notes • Topic 2</p>
+      <h1>Visual Literacy</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         1. CONCEPT & FORMATS OF VISUAL LITERACY
+    ========================================================== -->
+    <section id="concept-formats">
+      <h2>1. Concept &amp; Formats of Visual Literacy</h2>
+      <p>Visual literacy is the ability to interpret, understand, evaluate, use, and create visual messages effectively, including distinguishing accurate from misleading visual information.</p>
+      <ul>
+        <li><strong>Formats:</strong> Pictures and photographs, diagrams (flow charts, circuit/anatomical diagrams, concept maps), charts and graphs (bar, line, pie, histograms), maps (political, physical, topographical, weather), symbols and signs, infographics, and multimedia/video (animations, digital presentations, emojis, memes).</li>
+      </ul>
+    </section>
+
+    <!-- =========================================================
+         2. ROLES & CHARACTERISTICS OF GOOD VISUALS
+    ========================================================== -->
+    <section id="roles-characteristics">
+      <h2>2. Roles in Communication &amp; Characteristics of Good Visuals</h2>
+      <p><strong>Roles:</strong> Attract attention, clarify information, simplify complex ideas, improve memory/recall, make abstract concepts concrete, show relationships, support verbal communication, facilitate comparison, increase engagement, and support diverse learners.</p>
+      <p><strong>Characteristics:</strong> Clarity, simplicity, accuracy, relevance, visibility, appropriate colour, good contrast, balance, appropriate size, consistency (font, symbols, colour, layout, shapes), and cultural appropriateness.</p>
+    </section>
+
+    <!-- =========================================================
+         3. PROCESS OF VISUAL DESIGN
+    ========================================================== -->
+    <section id="visual-design">
+      <h2>3. Process of Visual Design</h2>
+      <p><strong>Workflow:</strong> Identify → Analyse → Plan → Design → Produce → Evaluate → Revise (applying balance, alignment, contrast, proximity, repetition, emphasis, simplicity, and consistency).</p>
+      <table>
+        <thead>
+          <tr><th>Purpose</th><th>Appropriate Visual</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Show geographical location</td><td>Map</td></tr>
+          <tr><td>Show numerical comparison</td><td>Bar graph</td></tr>
+          <tr><td>Show change over time</td><td>Line graph</td></tr>
+          <tr><td>Show a process</td><td>Flow chart</td></tr>
+          <tr><td>Show physical structure</td><td>Diagram</td></tr>
+          <tr><td>Show a real object</td><td>Photograph</td></tr>
+          <tr><td>Summarize information</td><td>Infographic</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
+```[cite: 19]
+
+---
+
+### 3. TDC 300 Topic 3: Print and Non-Print Media
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 Topic 3: Print and Non-Print Media</title>
+  <style>
+    /* =========================================================
+       BASE & LAYOUT STYLES
+    ========================================================== */
+    :root {
+      --primary: #14362b;
+      --secondary: #1f4e3e;
+      --accent: #c87d28;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --text: #1c2421;
+      --border: #dde2df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2.25rem 1.25rem; }
+    header .inner { max-width: 1000px; margin: 0 auto; }
+    header h1 { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    h2 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; margin-bottom: 1rem; font-size: 1.3rem; }
+    ul { margin-left: 1.35rem; margin-top: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    @media (max-width: 640px) { header h1 { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header>
+    <div class="inner">
+      <p>TDC 300 Lecture Notes • Topic 3</p>
+      <h1>Print and Non-Print Media</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         1. PRINT MEDIA
+    ========================================================== -->
+    <section id="print-media">
+      <h2>1. Print Media: Types, Strengths &amp; Weaknesses</h2>
+      <p><strong>Types:</strong> Textbooks, workbooks, handouts, reference books, journals, newspapers, magazines, posters, charts, maps, flashcards, printed worksheets, examination papers, and instruction manuals.</p>
+      <p><strong>Strengths:</strong> Easy to use, portable, flexible/self-paced, relatively inexpensive, permanent reference, supports independent learning, detailed explanations, easy to annotate, and works without electricity or internet.</p>
+      <p><strong>Weaknesses:</strong> Requires literacy, limited interaction, may become outdated, limited presentation of dynamic processes, storage/reproduction costs, environmental concerns, and accessibility limits.</p>
+    </section>
+
+    <!-- =========================================================
+         2. NON-PRINT MEDIA
+    ========================================================== -->
+    <section id="non-print-media">
+      <h2>2. Non-Print Media: Types, Strengths &amp; Weaknesses</h2>
+      <p><strong>Types:</strong> Audio media, radio, television, video, 3D models (for objects too large, small, complex, dangerous, or expensive), real objects and specimens, projected digital media, computers, mobile devices, interactive whiteboards, simulations, and virtual reality (VR).</p>
+      <p><strong>Strengths &amp; Weaknesses:</strong> Multisensory, dynamic, interactive, supports diverse modes and assistive accessibility, but involves equipment/maintenance costs, dependence on electricity, technical failures, distraction risks, rapid obsolescence, and cognitive overload.</p>
+    </section>
+
+    <!-- =========================================================
+         3. COMPARISON & EFFECTIVE COMBINATION
+    ========================================================== -->
+    <section id="comparison-selection">
+      <h2>3. Print vs. Non-Print Comparison &amp; Selection/Use Principles</h2>
+      <table>
+        <thead>
+          <tr><th>Aspect</th><th>Print Media</th><th>Non-Print Media</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Main form</td><td>Printed information</td><td>Audio, visual, audiovisual, digital, or physical resources</td></tr>
+          <tr><td>Technology &amp; electricity</td><td>Usually low; electricity unnecessary</td><td>Often moderate to high; electricity often required</td></tr>
+          <tr><td>Interaction &amp; feedback</td><td>Usually limited and delayed</td><td>Can be highly interactive with immediate feedback</td></tr>
+          <tr><td>Updating &amp; storage</td><td>May require reprinting; physical space</td><td>Digital content updated easily; reduces physical space</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Select and combine media using the <strong>ASSURE</strong> framework, aligning with learning objectives, content nature, learner characteristics, class size, availability, cost, reliability, and cultural relevance.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
+```[cite: 20]
+
+---
+
+### 4. TDC 300 Topic 4: Community Resources for Learning
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 Topic 4: Community Resources for Learning</title>
+  <style>
+    /* =========================================================
+       BASE & LAYOUT STYLES
+    ========================================================== */
+    :root {
+      --primary: #14362b;
+      --secondary: #1f4e3e;
+      --accent: #c87d28;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --text: #1c2421;
+      --border: #dde2df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2.25rem 1.25rem; }
+    header .inner { max-width: 1000px; margin: 0 auto; }
+    header h1 { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    h2 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; margin-bottom: 1rem; font-size: 1.3rem; }
+    ul { margin-left: 1.35rem; margin-top: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    @media (max-width: 640px) { header h1 { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header>
+    <div class="inner">
+      <p>TDC 300 Lecture Notes • Topic 4</p>
+      <h1>Community Resources for Learning</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         1. ROLES OF TEACHER & COMMUNITY
+    ========================================================== -->
+    <section id="roles">
+      <h2>1. Introduction &amp; Roles of Teacher and Community</h2>
+      <p>Community resources are people, places, institutions, materials, organisations, activities, and experiences accessible to a community that connect classroom theory with real life.</p>
+      <p><strong>Teacher's Role:</strong> Identify learning needs and resources, plan activities, prepare and guide learners, facilitate communication, ensure active participation, evaluate learning, and uphold safety and ethics.</p>
+      <p><strong>Community's Role:</strong> Provide resource persons, learning sites, indigenous/local knowledge, materials/equipment, support for school programmes, and feedback.</p>
+    </section>
+
+    <!-- =========================================================
+         2. TYPES, BENEFITS, LIMITATIONS & INTEGRATION
+    ========================================================== -->
+    <section id="types-benefits-limits">
+      <h2>2. Types, Benefits, Limitations &amp; Integration Methods</h2>
+      <ul>
+        <li><strong>Types:</strong> Human, institutional, natural, cultural, economic/industrial, government, religious, recreational, and technological resources.</li>
+        <li><strong>Benefits:</strong> Real-life learning, concreteness, higher motivation, practical/social skills, theory-practice connection, career awareness, local knowledge preservation, school-community partnerships, inclusive learning, and memorability.</li>
+        <li><strong>Limitations:</strong> Cost, time, safety risks, accessibility, large class sizes, unreliable resource persons, limited community cooperation, weather, schedule disruption, poor teacher preparation, and cultural/ethical concerns.</li>
+        <li><strong>Methods:</strong> Resource persons, field trips, community-based projects, interviews, observation, demonstrations, and community service learning.</li>
+      </ul>
+    </section>
+
+    <!-- =========================================================
+         3. FIELD TRIPS & PRINCIPLES
+    ========================================================== -->
+    <section id="field-trips">
+      <h2>3. Field Trip Stages &amp; Principles for Effective Use</h2>
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Key Teacher Responsibilities</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Before the Trip</td><td>Identify purpose/objectives, select site, conduct preliminary visit, obtain permissions, arrange transport/budget, organise learner groups, prepare materials, orient learners, conduct risk assessment</td></tr>
+          <tr><td>During the Trip</td><td>Maintain supervision, orient learners on site, encourage active participation, relate observations to classroom learning, manage time, ensure safety</td></tr>
+          <tr><td>After the Trip</td><td>Lead post-trip discussion, reporting, reflection, assess learning outcomes, and evaluate the field trip</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.85rem;"><strong>Core Principles:</strong> Relevance, preparation, active participation, safety, accessibility, cost-effectiveness, integration, and evaluation.</p>
+    </section>
+  </main>
+</body>
+</html>
+```[cite: 21]
+
+---
+
+### 5. TDC 300 Topic 5: Educational Broadcasting
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 Topic 5: Educational Broadcasting</title>
+  <style>
+    /* =========================================================
+       BASE & LAYOUT STYLES
+    ========================================================== */
+    :root {
+      --primary: #14362b;
+      --secondary: #1f4e3e;
+      --accent: #c87d28;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --text: #1c2421;
+      --border: #dde2df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2.25rem 1.25rem; }
+    header .inner { max-width: 1000px; margin: 0 auto; }
+    header h1 { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    h2 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; margin-bottom: 1rem; font-size: 1.3rem; }
+    ul { margin-left: 1.35rem; margin-top: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    @media (max-width: 640px) { header h1 { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header>
+    <div class="inner">
+      <p>TDC 300 Lecture Notes • Topic 5</p>
+      <h1>Educational Broadcasting</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         1. DEFINITIONS, CHARACTERISTICS & HISTORY
+    ========================================================== -->
+    <section id="definitions-history">
+      <h2>1. Definitions, Characteristics &amp; Historical Evolution</h2>
+      <p>Educational broadcasting is the planned use of radio, television, or digital broadcasting platforms (podcasts, live streams, video-on-demand) to transmit educational programmes to achieve specified learning outcomes—whether formal/informal, curriculum/non-curriculum, live/recorded, or synchronous/asynchronous.</p>
+      <ul>
+        <li><strong>Characteristics:</strong> Wide coverage, planned communication, one-to-many transmission, time-bound live scheduling, specialized presenters, mass communication technology, and multimedia potential.</li>
+        <li><strong>History &amp; Kenyan Context:</strong> Evolved from early 20th-century radio and educational television to broadcasting in Africa and Kenya (supporting rural access, literacy, agriculture, health, teacher training, and remote instruction during COVID-19).</li>
+      </ul>
+    </section>
+
+    <!-- =========================================================
+         2. PURPOSES & RADIO VS TELEVISION
+    ========================================================== -->
+    <section id="purposes-comparison">
+      <h2>2. Purposes &amp; Instructional Radio vs. Television</h2>
+      <p><strong>Purposes:</strong> Supplementing classroom instruction, extending access, providing expert knowledge, demonstrating processes, supporting distance education, teacher professional development, lifelong learning, creating awareness, enriching curriculum, and promoting national/cultural awareness.</p>
+      <table>
+        <thead>
+          <tr><th>Aspect</th><th>Instructional Radio</th><th>Instructional Television</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sensory channel &amp; visuals</td><td>Hearing only; no direct visuals</td><td>Hearing and sight; strong visual demonstration</td></tr>
+          <tr><td>Programme formats</td><td>Lessons, talks, interviews, discussions, dramas, storytelling, Q&amp;A, documentaries</td><td>TV lessons, demonstrations, documentaries, interviews, dramas, educational news, teleconferencing</td></tr>
+          <tr><td>Costs &amp; portability</td><td>Lower cost; high portability; battery-capable</td><td>Higher production/equipment cost; requires power</td></tr>
+          <tr><td>Limitations</td><td>No visuals, one-way, time constraints, listening dependence</td><td>High costs, fixed schedule, distraction risk, passive viewing</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========================================================
+         3. DESIGNING, STRUCTURING & EVALUATING BROADCASTS
+    ========================================================== -->
+    <section id="design-evaluation">
+      <h2>3. Designing, Structuring &amp; Conducting Broadcasts</h2>
+      <p><strong>Design Steps:</strong> (1) Identify target audience, (2) Identify learning needs, (3) State learning objectives, (4) Select content, (5) Select medium.</p>
+      <p><strong>Structure:</strong> Introduction → Presentation → Learner Participation → Summary → Assessment → Follow-up Activity.</p>
+      <p><strong>Principles &amp; Conduct:</strong> Radio requires simple language, short sentences, repetition, vivid description, sound effects, pauses, and questions; TV requires coordinated audio/visuals, varied camera shots (wide, medium, close-up), and clear graphics. Conduct involves preparing presenter and script, rehearsing, testing equipment, engaging learners, providing feedback, and evaluating outcomes.</p>
+    </section>
+  </main>
+</body>
+</html>
+```[cite: 13]
+
+---
+
+### 6. TDC 300 Topic 6: ICTs in Education
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 Topic 6: ICTs in Education</title>
+  <style>
+    /* =========================================================
+       BASE & LAYOUT STYLES
+    ========================================================== */
+    :root {
+      --primary: #14362b;
+      --secondary: #1f4e3e;
+      --accent: #c87d28;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --text: #1c2421;
+      --border: #dde2df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2.25rem 1.25rem; }
+    header .inner { max-width: 1000px; margin: 0 auto; }
+    header h1 { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    h2 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; margin-bottom: 1rem; font-size: 1.3rem; }
+    ul { margin-left: 1.35rem; margin-top: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    @media (max-width: 640px) { header h1 { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header>
+    <div class="inner">
+      <p>TDC 300 Lecture Notes • Topic 6</p>
+      <h1>ICTs in Education</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         1. MEANING & ROLES OF ICTs
+    ========================================================== -->
+    <section id="meaning-roles">
+      <h2>1. Meaning &amp; Roles of ICTs in Education</h2>
+      <p>ICTs are digital and electronic technologies used to collect, create, process, store, retrieve, communicate, and share information (an essential component of broader instructional technology). They support access to information, teaching/learning, learner-centred and individualised instruction, communication, collaboration, assessment, distance/lifelong learning, and administration.</p>
+    </section>
+
+    <!-- =========================================================
+         2. COMPUTER-MEDIATED LEARNING, OER & DIGITAL LITERACY
+    ========================================================== -->
+    <section id="cml-oer-literacy">
+      <h2>2. Computer-Mediated Learning, Open Access &amp; Digital Literacy</h2>
+      <ul>
+        <li><strong>CML &amp; Applications:</strong> E-learning (synchronous, asynchronous, blended, fully online), Integrated Learning Systems (ILS), educational games, simulations, virtual reality (VR), video conferencing, mobile learning (m-learning), electronic databases, e-books, and e-journals.</li>
+        <li><strong>Copyright &amp; Openness:</strong> Copyright protection; Open Access publishing (Gold, Green, Hybrid); Open Educational Resources (OER) governed by the <strong>5Rs</strong> (Retain, Reuse, Revise, Remix, Redistribute).</li>
+        <li><strong>Digital Literacy:</strong> Basic technical skills, information literacy, communication, content creation, digital safety, digital ethics, and critical digital literacy.</li>
+      </ul>
+    </section>
+
+    <!-- =========================================================
+         3. SUMMARY TABLE & AFRICA/KENYA GUIDELINES
+    ========================================================== -->
+    <section id="summary-guidelines">
+      <h2>3. ICT Summary Table &amp; Integration Guidelines</h2>
+      <table>
+        <thead>
+          <tr><th>ICT Application</th><th>Main Educational Function</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>E-learning &amp; LMS</td><td>Online teaching, learning delivery, and course management</td></tr>
+          <tr><td>Integrated Learning Systems (ILS)</td><td>Instruction, practice, automated assessment, and progress tracking</td></tr>
+          <tr><td>Games, Simulations &amp; VR</td><td>Motivation, skill development, safe experiential and immersive learning</td></tr>
+          <tr><td>Video Conferencing &amp; Mobile Learning</td><td>Real-time remote communication and portable anytime/anywhere learning</td></tr>
+          <tr><td>OER, E-books, E-journals &amp; Databases</td><td>Open reuse/adaptation and scholarly research retrieval</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.85rem;"><strong>Africa &amp; Kenya Integration Guidelines:</strong> Overcome infrastructure, cost, digital divide, teacher preparedness, language, and sustainability barriers by starting with learning objectives, selecting appropriate/accessible technology, preparing teachers, promoting active learning, evaluating digital resources, protecting learners, providing backups, and evaluating outcomes.</p>
+    </section>
+  </main>
+</body>
+</html>
+```[cite: 14]
+
+---
+
+### 7. TDC 300 Topic 7: Systematic Planning for the Use of Instructional Media
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 Topic 7: Systematic Planning for Instructional Media</title>
+  <style>
+    /* =========================================================
+       BASE & LAYOUT STYLES
+    ========================================================== */
+    :root {
+      --primary: #14362b;
+      --secondary: #1f4e3e;
+      --accent: #c87d28;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --text: #1c2421;
+      --border: #dde2df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2.25rem 1.25rem; }
+    header .inner { max-width: 1000px; margin: 0 auto; }
+    header h1 { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    h2 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; margin-bottom: 1rem; font-size: 1.3rem; }
+    ul { margin-left: 1.35rem; margin-top: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    @media (max-width: 640px) { header h1 { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header>
+    <div class="inner">
+      <p>TDC 300 Lecture Notes • Topic 7</p>
+      <h1>Systematic Planning for the Use of Instructional Media</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         1. SYSTEMATIC PLANNING & THE ASSURE MODEL
+    ========================================================== -->
+    <section id="assure">
+      <h2>1. Systematic Planning &amp; The ASSURE Model</h2>
+      <p>Systematic planning ensures media are chosen because they support specific learning objectives rather than mere availability or novelty.</p>
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Meaning</th><th>Key Focus</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>Analyse learners</td><td>General characteristics, entry competencies, and varied learning preferences</td></tr>
+          <tr><td><strong>S</strong></td><td>State objectives</td><td>Observable outcomes using <strong>ABCD</strong> (Audience, Behaviour, Condition, Degree)</td></tr>
+          <tr><td><strong>S</strong></td><td>Select methods, media and materials</td><td>Align teaching methods, instructional media, and support materials</td></tr>
+          <tr><td><strong>U</strong></td><td>Utilise media and materials</td><td>5 Ps: Preview materials, Prepare materials, Prepare environment, Prepare learners, Present</td></tr>
+          <tr><td><strong>R</strong></td><td>Require learner participation</td><td>Active engagement via questions, discussion, practice, quizzes, and projects</td></tr>
+          <tr><td><strong>E</strong></td><td>Evaluate and revise</td><td>Assess learner achievement, media effectiveness, technical performance, and revise</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========================================================
+         2. SELECTION FACTORS & COMMON MISTAKES
+    ========================================================== -->
+    <section id="factors-mistakes">
+      <h2>2. Media Selection Factors &amp; Common Mistakes</h2>
+      <ul>
+        <li><strong>Selection Factors:</strong> Objectives, nature of content (abstract, practical, historical), learner characteristics, class size, availability, cost, accessibility, technical requirements, teacher competence, time, reliability, accuracy/currency, cultural relevance, motivation, participation, and safety.</li>
+        <li><strong>Common Mistakes:</strong> Using technology for its own sake, picking media before objectives, overloading learners, failing to preview materials, passive viewing, ignoring technical prep, ignoring accessibility, and failing to evaluate.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
+```[cite: 15]
+
+---
+
+### 8. TDC 300 Topic 8: Distance Education
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 Topic 8: Distance Education</title>
+  <style>
+    /* =========================================================
+       BASE & LAYOUT STYLES
+    ========================================================== */
+    :root {
+      --primary: #14362b;
+      --secondary: #1f4e3e;
+      --accent: #c87d28;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --text: #1c2421;
+      --border: #dde2df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2.25rem 1.25rem; }
+    header .inner { max-width: 1000px; margin: 0 auto; }
+    header h1 { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    h2 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; margin-bottom: 1rem; font-size: 1.3rem; }
+    ul { margin-left: 1.35rem; margin-top: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    @media (max-width: 640px) { header h1 { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header>
+    <div class="inner">
+      <p>TDC 300 Lecture Notes • Topic 8</p>
+      <h1>Distance Education</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         1. MEANING, CHARACTERISTICS & MODES
+    ========================================================== -->
+    <section id="meaning-modes">
+      <h2>1. Meaning, Characteristics &amp; Delivery Modes</h2>
+      <p>Distance education is an organised educational system in which teacher and learner are separated by physical distance (and often time), bridged by instructional media, two-way communication, and learner support systems. It encompasses correspondence, radio, television, online, mobile, and blended formats—and operates via <strong>synchronous</strong> (real-time) and <strong>asynchronous</strong> (self-paced) modes.</p>
+    </section>
+
+    <!-- =========================================================
+         2. ADVANTAGES, DISADVANTAGES & PROBLEMS
+    ========================================================== -->
+    <section id="pros-cons">
+      <h2>2. Advantages vs. Disadvantages &amp; Problems</h2>
+      <table>
+        <thead>
+          <tr><th>Advantages</th><th>Disadvantages &amp; Operational Problems</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Flexibility (time, place, pace) and geographical accessibility</td><td>Limited face-to-face interaction, isolation, and high self-discipline demand</td></tr>
+          <tr><td>Supports lifelong learning, learner autonomy, and crisis continuity</td><td>Digital divide, connectivity/power disruptions, device/data costs, screen fatigue</td></tr>
+          <tr><td>Access to global/digital resources and large-scale reach</td><td>Difficulty teaching practical skills, delayed feedback, assessment integrity</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========================================================
+         3. ROLES, CONDITIONS & PRINCIPLES
+    ========================================================== -->
+    <section id="roles-principles">
+      <h2>3. Roles of Teacher &amp; Learner, Conditions &amp; Key Principles</h2>
+      <ul>
+        <li><strong>Roles:</strong> The teacher acts as facilitator, course designer, content developer, online tutor, moderator, assessor, motivator, and mentor; the learner exercises autonomy, time management, and self-regulation.</li>
+        <li><strong>Key Principles:</strong> Accessible, flexible, interactive, learner-centred, well-supported, well-structured, inclusive, and quality-assured (especially vital in African and Kenyan higher education and CPD).</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
+```[cite: 16]
+
+---
+
+### 9. TDC 300 Topic 9 (Heading in Notes: Topic 8): Management of a Learning Resource Centre
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 Topic 9: Management of a Learning Resource Centre</title>
+  <style>
+    /* =========================================================
+       BASE & LAYOUT STYLES
+    ========================================================== */
+    :root {
+      --primary: #14362b;
+      --secondary: #1f4e3e;
+      --accent: #c87d28;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --text: #1c2421;
+      --border: #dde2df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2.25rem 1.25rem; }
+    header .inner { max-width: 1000px; margin: 0 auto; }
+    header h1 { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    h2 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; margin-bottom: 1rem; font-size: 1.3rem; }
+    ul { margin-left: 1.35rem; margin-top: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    @media (max-width: 640px) { header h1 { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header>
+    <div class="inner">
+      <p>TDC 300 Lecture Notes • Topic 9 (Labelled Topic 8 in Notes)</p>
+      <h1>Management of a Learning Resource Centre</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         1. DEFINITION, CHARACTERISTICS & MANAGEMENT FUNCTIONS
+    ========================================================== -->
+    <section id="overview-functions">
+      <h2>1. Definition, Characteristics &amp; Management Functions</h2>
+      <p>A Learning Resource Centre (LRC) is an organised facility combining library, media centre, ICT lab, and study spaces to provide print, non-print, digital, technological, and human resources for teaching, learning, and research.</p>
+      <ul>
+        <li><strong>Management Functions:</strong> Planning, organising (physical and digital), staffing/training, directing, coordinating with departments, controlling, and evaluating.</li>
+        <li><strong>Core Operations:</strong> Needs identification, acquisition, cataloguing/processing, safe storage/backups, circulation, digital licence management, budgeting, physical environment (lighting, ventilation, noise control), ICT maintenance, user orientation, information literacy training, security/safety, and copyright compliance.</li>
+      </ul>
+    </section>
+
+    <!-- =========================================================
+         2. ADVANTAGES, CHALLENGES & PRINCIPLES
+    ========================================================== -->
+    <section id="advantages-challenges">
+      <h2>2. Advantages, Challenges &amp; Management Principles</h2>
+      <table>
+        <thead>
+          <tr><th>Advantages</th><th>Challenges</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Improves teaching/learning, independent study, and research</td><td>High establishment and ongoing maintenance costs</td></tr>
+          <tr><td>Promotes information literacy, reading culture, and ICT integration</td><td>Limited budgets, shortage of qualified staff, rapid tech obsolescence</td></tr>
+          <tr><td>Provides collaborative spaces and supports lifelong learning</td><td>Possible low utilisation, limited space, digital divide, security threats</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.85rem;"><strong>Principles of Effective Management:</strong> User-centredness, accessibility, relevance, efficiency, equity, sustainability, accountability, and continuous improvement—measured by how effectively resources are organised, accessed, and used to support learning.</p>
+    </section>
+  </main>
+</body>
+</html>
+```[cite: 17]

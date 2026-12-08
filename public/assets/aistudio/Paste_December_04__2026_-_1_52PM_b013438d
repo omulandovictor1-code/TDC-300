@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 BY TEACHER OMULANDO | Topical Assessment Portal</title>
+  <style>
+    /* =========================================================
+       1. CSS VARIABLES & GLOBAL RESET
+    ========================================================== */
+    :root {
+      --primary-forest: #14362b;
+      --secondary-teal: #1f4e3e;
+      --accent-ochre: #c87d28;
+      --accent-ochre-hover: #a8651b;
+      --bg-ivory: #f8f7f3;
+      --text-dark: #1c2421;
+      --text-muted: #4b5853;
+      --white: #ffffff;
+      --border-subtle: #dde2df;
+      --success-bg: #e6f4ea;
+      --success-text: #137333;
+      --error-bg: #fce8e6;
+      --error-text: #c5221f;
+      --container-width: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      /* Prevent text selection across the assessment portal */
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Allow typing inside inputs/textareas while blocking selection/paste via JS */
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-ivory);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* =========================================================
+       2. TOP UTILITY BAR
+    ========================================================== */
+    .top-bar {
+      background-color: var(--primary-forest);
+      color: #d6e2dd;
+      font-size: 0.84rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .top-bar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .security-badge {
+      color: #f4c483;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       3. BRAND HEADER
+    ========================================================== */
+    .brand-header {
+      background-color: var(--white);
+      box-shadow: 0 2px 12px rgba(20, 54, 43, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      background-color: var(--primary-forest);
+      color: #eab364;
+      border: 2px solid var(--accent-ochre);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-forest);
+      letter-spacing: 0.6px;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 1.2px;
+    }
+
+    .timer-pill {
+      display: none;
+      align-items: center;
+      gap: 0.65rem;
+      background-color: var(--primary-forest);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      border: 1.5px solid var(--accent-ochre);
+    }
+
+    .timer-pill.active {
+      display: flex;
+    }
+
+    .timer-time {
+      color: #f4c483;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+    }
+
+    /* =========================================================
+       4. HERO BANNER
+    ========================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-forest) 0%, var(--secondary-teal) 100%);
+      color: var(--white);
+      padding: 3.5rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(200, 125, 40, 0.22);
+      color: #f4c483;
+      border: 1px solid rgba(200, 125, 40, 0.55);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.35rem 0.8rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.35rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      color: #e1ebe7;
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-rules {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--accent-ochre);
+      padding: 1rem 1.25rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.9rem;
+    }
+
+    .hero-rules ul {
+      margin-left: 1.1rem;
+      margin-top: 0.35rem;
+    }
+
+    .hero-card {
+      background-color: var(--white);
+      color: var(--text-dark);
+      padding: 1.75rem;
+      border-radius: 8px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      border-top: 4px solid var(--accent-ochre);
+    }
+
+    .hero-card h3 {
+      color: var(--primary-forest);
+      margin-bottom: 0.75rem;
+      font-size: 1.15rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* =========================================================
+       5. STUDENT LOGIN SECTION
+    ========================================================== */
+    .login-section {
+      padding: 2.5rem 0;
+    }
+
+    .login-card {
+      background: var(--white);
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 2.25rem;
+      border-radius: 8px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+      border-top: 4px solid var(--primary-forest);
+    }
+
+    .login-card h2 {
+      color: var(--primary-forest);
+      margin-bottom: 0.4rem;
+    }
+
+    .login-card > p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--primary-forest);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 5px;
+      font-size: 0.96rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent-ochre);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border: none;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-ochre);
+      color: var(--white);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-ochre-hover);
+    }
+
+    .btn-forest {
+      background-color: var(--primary-forest);
+      color: var(--white);
+    }
+
+    .btn-forest:hover {
+      background-color: var(--secondary-teal);
+    }
+
+    /* =========================================================
+       6. TOPICAL SELECTION & ONLINE QUIZ SECTION
+    ========================================================== */
+    .assessment-section {
+      display: none;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .assessment-section.active {
+      display: block;
+    }
+
+    .student-banner {
+      background: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-ochre);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .topic-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .topic-btn {
+      background: var(--white);
+      border: 2px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1.15rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .topic-btn:hover, .topic-btn.selected {
+      border-color: var(--accent-ochre);
+      background-color: #fffcf7;
+    }
+
+    .topic-btn strong {
+      display: block;
+      color: var(--primary-forest);
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .topic-btn span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Question Cards */
+    .quiz-workspace {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .quiz-header {
+      border-bottom: 2px solid var(--border-subtle);
+      padding-bottom: 1rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .question-block {
+      padding: 1.35rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      margin-bottom: 1.4rem;
+      background-color: #fcfcfa;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-ochre);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.03rem;
+      color: var(--primary-forest);
+      margin-bottom: 0.9rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+
+    .option-label:hover {
+      border-color: var(--secondary-teal);
+    }
+
+    .written-answer {
+      width: 100%;
+      min-height: 95px;
+      padding: 0.75rem;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    /* Immediate / Post-Submit Feedback Box */
+    .feedback-box {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 5px;
+      font-size: 0.92rem;
+    }
+
+    .feedback-box.correct {
+      display: block;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-left: 4px solid var(--success-text);
+    }
+
+    .feedback-box.incorrect {
+      display: block;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-left: 4px solid var(--error-text);
+    }
+
+    /* =========================================================
+       7. RESULTS & EMAIL DISPATCH SUMMARY
+    ========================================================== */
+    .results-panel {
+      display: none;
+      margin-top: 2rem;
+      padding: 1.75rem;
+      background: #eef5f1;
+      border: 2px solid var(--primary-forest);
+      border-radius: 8px;
+    }
+
+    .results-panel.active {
+      display: block;
+    }
+
+    .results-panel h3 {
+      color: var(--primary-forest);
+      margin-bottom: 0.6rem;
+    }
+
+    .email-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    /* =========================================================
+       8. ANTI-CHEAT / TAB-SWITCH WARNING OVERLAY
+    ========================================================== */
+    .security-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 54, 43, 0.96);
+      color: var(--white);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .security-overlay.active {
+      display: flex;
+    }
+
+    .security-modal {
+      max-width: 520px;
+      background: var(--white);
+      color: var(--text-dark);
+      padding: 2.25rem;
+      border-radius: 8px;
+      border-top: 5px solid var(--error-text);
+    }
+
+    .security-modal h2 {
+      color: var(--error-text);
+      margin-bottom: 0.75rem;
+    }
+
+    /* =========================================================
+       9. RESPONSIVE MEDIA QUERIES
+    ========================================================== */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-text h1 {
+        font-size: 1.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       ANTI-CHEAT / MULTIPLE TAB & AI BLOCKER MODAL
+  ========================================================== -->
+  <div id="securityOverlay" class="security-overlay" role="alertdialog" aria-modal="true">
+    <div class="security-modal">
+      <h2>Exam Focus Violation Detected</h2>
+      <p id="violationText">
+        Opening other websites, AI assistants, or switching browser tabs/windows is strictly prohibited during an active TDC 300 session.
+      </p>
+      <p style="margin: 0.85rem 0; font-weight: 700; color: #14362b;">
+        Recorded Violations: <span id="violationCount">0</span> / 3 (Auto-submits at 3)
+      </p>
+      <button type="button" class="btn btn-forest" onclick="dismissSecurityWarning()">Return to Assessment</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOP UTILITY BAR
+  ========================================================== -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span>TDC 300: Educational Technology &amp; Media • Topical Sample Assessment System</span>
+      <span class="security-badge">Single-Tab Proctored Mode • 1 Hr 30 Mins Per Topic</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BRAND HEADER
+  ========================================================== -->
+  <header class="brand-header">
+    <div class="container header-content">
+      <a href="#" class="brand-logo">
+        <span class="logo-mark">TO</span>
+        <div class="logo-text">
+          <span class="brand-name">TDC 300 BY TEACHER OMULANDO</span>
+          <span class="brand-tagline">EDUCATIONAL TECHNOLOGY &bull; SAMPLE PAPER PORTAL</span>
+        </div>
+      </a>
+
+      <!-- Live 90-Minute Countdown Timer -->
+      <div id="timerPill" class="timer-pill" aria-live="polite">
+        <span>Time Remaining:</span>
+        <span id="timerDisplay" class="timer-time">01:30:00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO BANNER
+  ========================================================== -->
+  <section class="hero-banner">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="hero-badge">Official Course Sample Papers</span>
+        <h1>TDC 300 Topical Online Practice &amp; Auto-Marking Hub.</h1>
+        <p>
+          Attempt structured multiple-choice and written sample paper questions organized by topic. Every question is strictly derived from the TDC 300 module notes and sample papers provided.
+        </p>
+        <div class="hero-rules">
+          <strong>Strict Assessment Rules:</strong>
+          <ul>
+            <li>Each topic carries a strict <strong>1 Hour 30 Minutes (90-minute)</strong> countdown limit.</li>
+            <li><strong>Copy, cut, paste, and right-click</strong> are disabled throughout the portal.</li>
+            <li>Only <strong>one browser tab/window</strong> may remain open; switching to other websites or AI tools triggers an immediate violation warning.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>How Scoring &amp; Email Reporting Works</h3>
+        <p>
+          1. Log in with your <strong>Full Name, Phone Number, and Email</strong>.<br />
+          2. Choose any TDC 300 topic to start your 1 hr 30 min timer.<br />
+          3. Select options or write structured responses. If you fail any question, the system immediately displays the <strong>exact model answer</strong>.<br />
+          4. Upon submission, your full score report is dispatched to both <strong>Teacher Omulando's email</strong> and your <strong>student email</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STUDENT LOGIN GATEWAY
+  ========================================================== -->
+  <section id="loginSection" class="login-section">
+    <div class="container">
+      <form id="studentLoginForm" class="login-card">
+        <h2>Student Candidate Login</h2>
+        <p>Enter your details below to unlock the TDC 300 topical sample papers and start your proctored session.</p>
+
+        <div class="form-group">
+          <label for="studentName">Full Name</label>
+          <input type="text" id="studentName" required placeholder="e.g., Jane Wanjiku Kamau" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="studentPhone">Phone Number</label>
+          <input type="tel" id="studentPhone" required placeholder="e.g., 0712 345 678" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="studentEmail">Student Email Address (Results will be sent here)</label>
+          <input type="email" id="studentEmail" required placeholder="e.g., student@example.com" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Authenticate &amp; Open Topical Papers</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TOPICAL QUESTIONS & ANSWERS WORKSPACE
+  ========================================================== -->
+  <main id="assessmentSection" class="assessment-section">
+    <div class="container">
+      <!-- Active Student Info Bar -->
+      <div class="student-banner">
+        <div>
+          <strong>Candidate:</strong> <span id="displayStudentName"></span> |
+          <strong>Phone:</strong> <span id="displayStudentPhone"></span> |
+          <strong>Email:</strong> <span id="displayStudentEmail"></span>
+        </div>
+        <span style="font-size: 0.85rem; color: #137333; font-weight: 700;">● Single-Window Lock Active</span>
+      </div>
+
+      <!-- Topic Selection Buttons -->
+      <h2 style="color: var(--primary-forest); margin-bottom: 0.85rem;">Select a TDC 300 Sample Paper Topic (1 Hr 30 Mins Each)</h2>
+      <div class="topic-selector-grid" id="topicButtons"></div>
+
+      <!-- Questions Container -->
+      <div class="quiz-workspace">
+        <div class="quiz-header">
+          <div>
+            <h3 id="currentTopicTitle" style="color: var(--primary-forest);">Topic Questions</h3>
+            <p id="currentTopicSubtitle" style="font-size: 0.9rem; color: var(--text-muted);">Answer all multiple-choice and structured written questions below.</p>
+          </div>
+          <button type="button" class="btn btn-forest" onclick="submitCurrentTopic()">Submit Topic &amp; Send Results</button>
+        </div>
+
+        <form id="quizForm"></form>
+
+        <!-- Results & Dual Email Dispatch Box -->
+        <div id="resultsPanel" class="results-panel">
+          <h3>Topic Assessment Summary</h3>
+          <p id="scoreSummaryText" style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem;"></p>
+          <p id="emailDispatchStatus" style="font-size: 0.92rem; color: var(--text-muted);"></p>
+          <div class="email-actions">
+            <a id="mailtoBothLink" href="#" class="btn btn-primary" style="width: auto;">Send Copy via Email Client (Teacher Omulando &amp; Student)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* =========================================================
+       CONFIGURATION: TEACHER OMULANDO'S RECEIVING EMAIL
+    ========================================================== */
+    const TEACHER_EMAIL = "teacher.omulando@tdc300portal.ac.ke"; // Replace with your exact Gmail address
+
+    /* =========================================================
+       STRICTLY SOURCED TDC 300 SAMPLE PAPER QUESTION BANK
+       (Derived exclusively from the provided TDC 300 notes & papers)
+    ========================================================== */
+    const TOPIC_PAPERS = [
+      {
+        id: "topic1",
+        title: "Topic 1: Educational Technology & Communication",
+        subtitle: "2024/2025 & Predicted Paper 1 • Communication Models, Barriers & Instructional Technology",
+        questions: [
+          {
+            type: "mcq",
+            marks: 2,
+            question: "According to the TDC 300 notes (Topic 1, Section 10.1), how is Instructional Technology defined?",
+            options: [
+              "The use of computers and smartphones to replace classroom teachers.",
+              "The systematic application of technological resources, processes and principles to facilitate, improve and evaluate teaching and learning.",
+              "The transmission of radio and television programmes to rural schools.",
+              "The ability to read, interpret, and create visual images."
+            ],
+            answerIndex: 1,
+            modelAnswer: "Instructional technology is the systematic application of technological resources, processes and principles to facilitate, improve and evaluate teaching and learning (Topic 1, section 10.1)."
+          },
+          {
+            type: "mcq",
+            marks: 3,
+            question: "In the Shannon-Weaver model of communication applied to education, what does poor internet connectivity interrupting an online mathematics lesson represent?",
+            options: [
+              "Encoding",
+              "Feedback",
+              "Noise",
+              "Context"
+            ],
+            answerIndex: 2,
+            modelAnswer: "Noise. In the Shannon-Weaver model (Teacher → Encoding → Message → Medium → Learner → Decoding), technical interruptions such as poor internet connectivity represent noise interfering with the signal."
+          },
+          {
+            type: "written",
+            marks: 4,
+            question: "Identify four barriers to effective classroom communication from the TDC 300 sample paper.",
+            keywords: ["physical", "language", "psychological", "technological", "semantic", "cultural", "physiological"],
+            modelAnswer: "1. Physical barriers (e.g., noise, poor lighting, large class size). 2. Language barriers (e.g., difficult vocabulary or technical terms). 3. Psychological barriers (e.g., anxiety, low confidence, fear of asking questions). 4. Technological barriers (e.g., poor internet connectivity or power interruptions)."
+          },
+          {
+            type: "written",
+            marks: 3,
+            question: "Explain three characteristics of effective instructional communication.",
+            keywords: ["purposeful", "interactive", "feedback"],
+            modelAnswer: "1. Purposeful: Directed towards specific learning objectives. 2. Interactive: Learners have opportunities to ask questions and respond. 3. Feedback-oriented: The teacher checks whether learning has occurred."
+          }
+        ]
+      },
+      {
+        id: "topic2",
+        title: "Topic 2 & 3: Visual Literacy, Print & Non-Print Media",
+        subtitle: "2024/2025 Q1, Q3, Q4 & Predicted Paper 4 • Graphics, Models & Media Merits",
+        questions: [
+          {
+            type: "mcq",
+            marks: 2,
+            question: "Which definition accurately describes Visual Literacy in TDC 300?",
+            options: [
+              "The ability to read, interpret, understand, use, and create images and visual messages effectively.",
+              "The ability to memorize printed textbooks without diagrams.",
+              "The use of radio broadcasts to reach remote learners.",
+              "The physical separation of teacher and learner during instruction."
+            ],
+            answerIndex: 0,
+            modelAnswer: "Visual literacy is the ability to read, interpret, understand, use, and create images and visual messages effectively."
+          },
+          {
+            type: "mcq",
+            marks: 2,
+            question: "Which of the following is NOT one of the three merits of print instructional media listed in Question 1(c) of the 2024/2025 paper?",
+            options: [
+              "Portable and reusable",
+              "Low cost and widely available",
+              "Works without electricity",
+              "Provides immediate automated audio-visual feedback"
+            ],
+            answerIndex: 3,
+            modelAnswer: "Print instructional media is non-interactive and does not provide automated audio-visual feedback. Its three merits are: (1) Portable and reusable, (2) Low cost and widely available, and (3) Works without electricity."
+          },
+          {
+            type: "written",
+            marks: 10,
+            question: "State five factors to consider in the production and use of graphic materials (2024/2025 Question 3a).",
+            keywords: ["relevance", "clarity", "simplicity", "accuracy", "visibility", "contrast", "colour", "consistency"],
+            modelAnswer: "1. Relevance to the objective (must support the learning outcome, not just decoration). 2. Clarity and simplicity (include only necessary information). 3. Accuracy and currency (information must be correct and up to date). 4. Visibility, size and contrast (large enough to be seen from the back with strong contrast). 5. Consistency and appropriate colour (consistent fonts/layout, purposeful colour, and culturally appropriate)."
+          },
+          {
+            type: "written",
+            marks: 10,
+            question: "Identify five instances where models are used instead of realia in teaching and learning (2024/2025 Question 4b).",
+            keywords: ["large", "small", "complex", "dangerous", "expensive", "unavailable"],
+            modelAnswer: "1. Too large (e.g., solar system or a building shown as a scaled model). 2. Too small (e.g., an atom or cell enlarged in a model). 3. Too complex (e.g., an engine or internal structure of the human heart simplified). 4. Too dangerous (e.g., a volcano, nuclear reactor, or live electrical wiring). 5. Too expensive or unavailable (e.g., costly machinery or rare specimens)."
+          }
+        ]
+      },
+      {
+        id: "topic4_5",
+        title: "Topic 4, 5 & 9: Community Resources, Broadcasting & LRCs",
+        subtitle: "2024/2025 Q2 & Predicted Paper 2 • Radio Limitations, Community Resources & Learning Resource Centres",
+        questions: [
+          {
+            type: "mcq",
+            marks: 3,
+            question: "Which of the following is a core principle for designing an effective instructional radio broadcast?",
+            options: [
+              "Use complex academic vocabulary and long paragraphs.",
+              "Use simple language and short sentences, repeat important concepts, and include pauses and questions.",
+              "Rely entirely on visual diagrams shown in the studio.",
+              "Avoid pauses so maximum content is read without interruption."
+            ],
+            answerIndex: 1,
+            modelAnswer: "Because learners hear radio information only once and lack visuals, an effective radio broadcast must use simple language and short sentences, repeat important concepts, and include pauses and questions."
+          },
+          {
+            type: "written",
+            marks: 10,
+            question: "Explain five ways of overcoming radio broadcasting limitations in classroom teaching (2024/2025 Question 2a).",
+            keywords: ["recording", "print", "support", "listening", "feedback", "reception"],
+            modelAnswer: "1. Recording the broadcasts (replay at times suited to the class timetable). 2. Providing printed support materials (study guides/worksheets). 3. Organising listening groups (facilitator leads discussion before and after). 4. Creating feedback channels (learners send questions by letter, phone, or text). 5. Improving reception (community radio, repeater stations, or good-quality receivers)."
+          },
+          {
+            type: "written",
+            marks: 10,
+            question: "Discuss five benefits of using community resources in teaching and learning (2024/2025 Question 2b).",
+            keywords: ["real-life", "cost", "community", "career", "motivation"],
+            modelAnswer: "1. Real-life learning (learners see and experience what they study, e.g., visiting a farm or clinic). 2. Cost-effective (often free or low-cost). 3. Links school and community (builds support and strengthens ties). 4. Career exposure (learners meet professionals and see career paths). 5. Motivation and engagement (hands-on experiences encourage participation)."
+          },
+          {
+            type: "written",
+            marks: 10,
+            question: "Discuss five principles of effective management of a Learning Resource Centre (Predicted Paper 2 Question 3).",
+            keywords: ["user", "relevance", "efficiency", "equity", "sustainability", "accountability", "improvement"],
+            modelAnswer: "1. User-centredness (services respond to needs of learners and teachers). 2. Relevance (resources support the curriculum and institutional objectives). 3. Efficiency and equity (resources are used well and all users have fair access). 4. Sustainability and accountability (finances and systems are sustainable and properly accounted for). 5. Continuous improvement (services are evaluated regularly and improved)."
+          }
+        ]
+      },
+      {
+        id: "topic6_7_8",
+        title: "Topic 6, 7 & 8: ICTs, ASSURE Model & Distance Education",
+        subtitle: "2024/2025 Q1(b), Q3(b) & Predicted Papers 1, 3, 4 • ABCD Objectives, OER, ASSURE & Distance Learning",
+        questions: [
+          {
+            type: "mcq",
+            marks: 3,
+            question: "What are the '5Rs' associated with Open Educational Resources (OER) in Topic 6?",
+            options: [
+              "Read, Record, Replay, Review, Report",
+              "Retain, Reuse, Revise, Remix, Redistribute",
+              "Research, Retrieve, Reference, Restrict, Release",
+              "Receive, Respond, Reflect, Revise, Rate"
+            ],
+            answerIndex: 1,
+            modelAnswer: "The 5Rs of Open Educational Resources (OER) are: Retain (keep a copy), Reuse (use in different contexts), Revise (modify), Remix (combine with other resources), and Redistribute (share original or adapted resource)."
+          },
+          {
+            type: "mcq",
+            marks: 3,
+            question: "In the ABCD method for stating instructional objectives (Topic 7, Section 7.5), what do the four letters stand for?",
+            options: [
+              "Analysis, Behaviour, Content, Design",
+              "Audience, Behaviour, Condition, Degree",
+              "Assessment, Broadcast, Communication, Delivery",
+              "Aim, Background, Curriculum, Development"
+            ],
+            answerIndex: 1,
+            modelAnswer: "ABCD stands for: Audience (who will perform), Behaviour (an observable action), Condition (the circumstances), and Degree (how well the learner should perform)."
+          },
+          {
+            type: "written",
+            marks: 12,
+            question: "Explain the six stages of the ASSURE model for systematic planning of instructional media (Predicted Paper 1 Question 3).",
+            keywords: ["analyse", "state", "select", "utilise", "require", "evaluate"],
+            modelAnswer: "1. Analyse learners (general characteristics, entry competencies/prior knowledge, learning preferences). 2. State objectives (using the ABCD method). 3. Select methods, media and materials (matching objectives, learners, and resources). 4. Utilise media and materials (preview, prepare materials, prepare environment, prepare learners, present). 5. Require learner participation (active questions, tasks, discussion). 6. Evaluate and revise (check achievement and media effectiveness, then improve)."
+          },
+          {
+            type: "written",
+            marks: 10,
+            question: "Describe five contemporary forms of distance learning (2024/2025 Question 3b).",
+            keywords: ["online", "mobile", "blended", "synchronous", "asynchronous"],
+            modelAnswer: "1. Online distance education (delivered via internet using LMS, online lectures, forums, digital libraries). 2. Mobile distance education (via smartphones and tablets using apps and messaging platforms). 3. Blended distance education (mix of online learning, printed modules, and occasional face-to-face sessions). 4. Synchronous distance learning (real-time interaction via live lectures or video conferences). 5. Asynchronous distance learning (studying at different times via recorded lectures and discussion boards)."
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================
+       STATE VARIABLES
+    ========================================================== */
+    let studentInfo = { name: "", phone: "", email: "" };
+    let activeTopic = TOPIC_PAPERS[0];
+    let timerSeconds = 90 * 60; // 1 hour 30 minutes (5,400 seconds)
+    let timerInterval = null;
+    let examActive = false;
+    let violationCount = 0;
+
+    /* =========================================================
+       ANTI-COPY / PASTE / RIGHT-CLICK & SINGLE-TAB SECURITY
+    ========================================================== */
+    ["copy", "cut", "paste", "contextmenu", "dragstart"].forEach(evt => {
+      document.addEventListener(evt, function (e) {
+        e.preventDefault();
+        return false;
+      });
+    });
+
+    // Block keyboard shortcuts for copy, paste, view-source, dev-tools, new tab
+    document.addEventListener("keydown", function (e) {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        ["c", "v", "x", "u", "s", "p", "a"].includes(e.key.toLowerCase())
+      ) {
+        e.preventDefault();
+      }
+      if (e.key === "F12") {
+        e.preventDefault();
+      }
+    });
+
+    // Prevent opening multiple instances of this site using BroadcastChannel
+    const sessionChannel = new BroadcastChannel("tdc300_single_window_lock");
+    sessionChannel.postMessage("PING_EXISTING_WINDOW");
+    sessionChannel.onmessage = function (event) {
+      if (event.data === "PING_EXISTING_WINDOW" && examActive) {
+        sessionChannel.postMessage("BLOCK_DUPLICATE_WINDOW");
+      } else if (event.data === "BLOCK_DUPLICATE_WINDOW") {
+        triggerSecurityViolation("Multiple tabs of this website are not allowed. Close duplicate tabs immediately.");
+      }
+    };
+
+    // Detect switching tabs, minimizing browser, or opening AI websites in another window
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && examActive) {
+        triggerSecurityViolation("Tab/Window switch detected! Opening external websites or AI tools is forbidden during your timed topic.");
+      }
+    });
+
+    window.addEventListener("blur", function () {
+      if (examActive) {
+        triggerSecurityViolation("Window focus lost! Stay strictly on the TDC 300 assessment window.");
+      }
+    });
+
+    function triggerSecurityViolation(message) {
+      if (!examActive) return;
+      violationCount++;
+      document.getElementById("violationText").textContent = message;
+      document.getElementById("violationCount").textContent = violationCount;
+      document.getElementById("securityOverlay").classList.add("active");
+
+      if (violationCount >= 3) {
+        document.getElementById("securityOverlay").classList.remove("active");
+        alert("Maximum security violations (3/3) reached. Your topic assessment is being auto-submitted.");
+        submitCurrentTopic();
+      }
+    }
+
+    function dismissSecurityWarning() {
+      document.getElementById("securityOverlay").classList.remove("active");
+    }
+
+    /* =========================================================
+       LOGIN & INITIALIZATION
+    ========================================================== */
+    document.getElementById("studentLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      studentInfo.name = document.getElementById("studentName").value.trim();
+      studentInfo.phone = document.getElementById("studentPhone").value.trim();
+      studentInfo.email = document.getElementById("studentEmail").value.trim();
+
+      document.getElementById("displayStudentName").textContent = studentInfo.name;
+      document.getElementById("displayStudentPhone").textContent = studentInfo.phone;
+      document.getElementById("displayStudentEmail").textContent = studentInfo.email;
+
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("assessmentSection").classList.add("active");
+      document.getElementById("timerPill").classList.add("active");
+
+      examActive = true;
+      renderTopicButtons();
+      loadTopic(TOPIC_PAPERS[0].id);
+    });
+
+    /* =========================================================
+       1 HR 30 MINS (90-MINUTE) COUNTDOWN TIMER PER TOPIC
+    ========================================================== */
+    function startTopicTimer() {
+      clearInterval(timerInterval);
+      timerSeconds = 90 * 60; // Reset to 01:30:00 for each topic
+      updateTimerDisplay();
+
+      timerInterval = setInterval(function () {
+        timerSeconds--;
+        updateTimerDisplay();
+
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          alert("Time limit of 1 Hour 30 Minutes has elapsed! Auto-submitting your answers.");
+          submitCurrentTopic();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const hrs = String(Math.floor(timerSeconds / 3600)).padStart(2, "0");
+      const mins = String(Math.floor((timerSeconds % 3600) / 60)).padStart(2, "0");
+      const secs = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${hrs}:${mins}:${secs}`;
+    }
+
+    /* =========================================================
+       RENDER TOPIC BUTTONS & QUESTIONS
+    ========================================================== */
+    function renderTopicButtons() {
+      const container = document.getElementById("topicButtons");
+      container.innerHTML = "";
+      TOPIC_PAPERS.forEach(topic => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "topic-btn" + (topic.id === activeTopic.id ? " selected" : "");
+        btn.innerHTML = `<strong>${topic.title}</strong><span>${topic.subtitle}</span>`;
+        btn.onclick = () => loadTopic(topic.id);
+        container.appendChild(btn);
+      });
+    }
+
+    function loadTopic(topicId) {
+      activeTopic = TOPIC_PAPERS.find(t => t.id === topicId);
+      renderTopicButtons();
+
+      document.getElementById("currentTopicTitle").textContent = activeTopic.title;
+      document.getElementById("currentTopicSubtitle").textContent = activeTopic.subtitle;
+      document.getElementById("resultsPanel").classList.remove("active");
+
+      const quizForm = document.getElementById("quizForm");
+      quizForm.innerHTML = "";
+
+      activeTopic.questions.forEach((q, idx) => {
+        const block = document.createElement("div");
+        block.className = "question-block";
+
+        let inputHTML = "";
+        if (q.type === "mcq") {
+          inputHTML = `<div class="options-list">` +
+            q.options.map((opt, optIdx) => `
+              <label class="option-label">
+                <input type="radio" name="q_${idx}" value="${optIdx}" />
+                <span>${opt}</span>
+              </label>
+            `).join("") + `</div>`;
+        } else {
+          inputHTML = `
+            <textarea id="written_${idx}" class="written-answer" placeholder="Write your structured answer here based on TDC 300 notes..."></textarea>
+          `;
+        }
+
+        block.innerHTML = `
+          <div class="q-meta">
+            <span>Question ${idx + 1} (${q.type === "mcq" ? "Multiple Choice" : "Structured Written"})</span>
+            <span>${q.marks} Marks</span>
+          </div>
+          <div class="q-title">${q.question}</div>
+          ${inputHTML}
+          <div id="feedback_${idx}" class="feedback-box"></div>
+        `;
+        quizForm.appendChild(block);
+      });
+
+      startTopicTimer();
+    }
+
+    /* =========================================================
+       GRADING, INSTANT MODEL ANSWER FEEDBACK & DUAL EMAIL EXPORT
+    ========================================================== */
+    function submitCurrentTopic() {
+      clearInterval(timerInterval);
+
+      let earnedMarks = 0;
+      let totalMarks = 0;
+      let reportLines = [];
+
+      activeTopic.questions.forEach((q, idx) => {
+        totalMarks += q.marks;
+        const feedbackEl = document.getElementById(`feedback_${idx}`);
+        let qScore = 0;
+        let passed = false;
+
+        if (q.type === "mcq") {
+          const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+          const chosenIdx = selected ? parseInt(selected.value, 10) : -1;
+
+          if (chosenIdx === q.answerIndex) {
+            qScore = q.marks;
+            passed = true;
+            feedbackEl.className = "feedback-box correct";
+            feedbackEl.innerHTML = `<strong>✔ Correct (${qScore}/${q.marks} marks):</strong> ${q.modelAnswer}`;
+          } else {
+            feedbackEl.className = "feedback-box incorrect";
+            feedbackEl.innerHTML = `<strong>✘ Incorrect (0/${q.marks} marks). Correct Answer:</strong> ${q.modelAnswer}`;
+          }
+        } else {
+          const responseText = (document.getElementById(`written_${idx}`).value || "").toLowerCase();
+          let matchedKeywords = 0;
+          q.keywords.forEach(kw => {
+            if (responseText.includes(kw.toLowerCase())) matchedKeywords++;
+          });
+
+          const ratio = Math.min(1, matchedKeywords / Math.max(1, Math.ceil(q.keywords.length * 0.6)));
+          qScore = Math.round(q.marks * ratio);
+          passed = qScore >= Math.ceil(q.marks * 0.6);
+
+          if (passed) {
+            feedbackEl.className = "feedback-box correct";
+            feedbackEl.innerHTML = `<strong>✔ Passed (${qScore}/${q.marks} marks) — Model Answer Reference:</strong> ${q.modelAnswer}`;
+          } else {
+            feedbackEl.className = "feedback-box incorrect";
+            feedbackEl.innerHTML = `<strong>✘ Incomplete / Failed (${qScore}/${q.marks} marks) — Required Model Answer:</strong> ${q.modelAnswer}`;
+          }
+        }
+
+        earnedMarks += qScore;
+        reportLines.push(`Q${idx + 1} (${q.marks}m): Scored ${qScore}/${q.marks} | Status: ${passed ? "PASS" : "FAIL"}`);
+      });
+
+      const percentage = Math.round((earnedMarks / totalMarks) * 100);
+      const summaryText = `Candidate: ${studentInfo.name} | Score: ${earnedMarks} / ${totalMarks} (${percentage}%) | Security Violations: ${violationCount}`;
+      document.getElementById("scoreSummaryText").textContent = summaryText;
+
+      // Build formatted email body addressed to BOTH Teacher Omulando and the Student
+      const subject = encodeURIComponent(`TDC 300 Assessment Result - ${studentInfo.name} - ${activeTopic.title}`);
+      const body = encodeURIComponent(
+        `TDC 300 BY TEACHER OMULANDO - OFFICIAL TOPICAL RESULT\n` +
+        `====================================================\n` +
+        `Student Name: ${studentInfo.name}\n` +
+        `Phone Number: ${studentInfo.phone}\n` +
+        `Student Email: ${studentInfo.email}\n` +
+        `Topic Attempted: ${activeTopic.title}\n` +
+        `Final Score: ${earnedMarks} / ${totalMarks} (${percentage}%)\n` +
+        `Proctoring Violations Recorded: ${violationCount}\n\n` +
+        `QUESTION BREAKDOWN:\n${reportLines.join("\n")}\n`
+      );
+
+      const mailtoHref = `mailto:${TEACHER_EMAIL}?cc=${encodeURIComponent(studentInfo.email)}&subject=${subject}&body=${body}`;
+      const mailLink = document.getElementById("mailtoBothLink");
+      mailLink.href = mailtoHref;
+
+      document.getElementById("emailDispatchStatus").textContent =
+        `Results prepared for dispatch to Teacher Omulando (${TEACHER_EMAIL}) and Student (${studentInfo.email}). Click the button below to send immediately.`;
+
+      document.getElementById("resultsPanel").classList.add("active");
+      document.getElementById("resultsPanel").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>

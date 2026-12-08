@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const rulesPath = path.resolve(process.cwd(), 'firestore.rules');
+const blueprintPath = path.resolve(process.cwd(), 'firebase-blueprint.json');
+
+test('firestore.rules includes default-deny net, email_verified checks, and all blueprint collections', () => {
+  const rules = fs.readFileSync(rulesPath, 'utf8');
+  const blueprint = JSON.parse(fs.readFileSync(blueprintPath, 'utf8'));
+
+  assert.ok(rules.includes("rules_version = '2';"));
+  assert.ok(rules.includes('allow read, write: if false;'));
+  assert.ok(rules.includes('request.auth.token.email_verified == true'));
+  assert.ok(rules.includes("request.auth.token.email.lower() == 'omulandovictor1@gmail.com'"));
+  assert.ok(rules.includes('match /students/{userId}'));
+  assert.ok(rules.includes('match /drafts/{topicId}'));
+  assert.ok(rules.includes('match /submissions/{submissionId}'));
+  assert.ok(rules.includes('match /redoRequests/{requestId}'));
+  assert.ok(rules.includes('match /rosterInvites/{inviteId}'));
+  assert.ok(rules.includes('match /teacherDirectory/{userId}'));
+  assert.ok(rules.includes('match /feedback/{feedbackId}'));
+  assert.ok(rules.includes('match /admins/{userId}'));
+  assert.ok(rules.includes('match /adminSecurity/{userId}'));
+  assert.ok(!rules.includes('exists(/databases/$(database)/documents/admins/$(request.auth.uid))'));
+  assert.ok(blueprint.firestore['/students/{userId}']);
+  assert.ok(blueprint.firestore['/students/{userId}/drafts/{topicId}']);
+  assert.ok(blueprint.firestore['/submissions/{submissionId}']);
+  assert.ok(blueprint.firestore['/redoRequests/{requestId}']);
+  assert.ok(blueprint.firestore['/rosterInvites/{inviteId}']);
+  assert.ok(blueprint.firestore['/teacherDirectory/{userId}']);
+  assert.ok(blueprint.firestore['/feedback/{feedbackId}']);
+  assert.ok(blueprint.firestore['/admins/{userId}']);
+  assert.ok(blueprint.firestore['/adminSecurity/{userId}']);
+  assert.ok(rules.includes("'past_mixed'"));
+  assert.ok(rules.includes("'past_2022_2023'"));
+  assert.ok(rules.includes("'past_2023_2024'"));
+  assert.ok(rules.includes("'past_2024_2025'"));
+  assert.ok(rules.includes("data.completedTopicIds.hasOnly(['topic1', 'topic2', 'topic4_5', 'topic6_7_8'])"));
+  assert.ok(rules.includes("(!('resultsReleased' in incoming()) || incoming().resultsReleased == false)"));
+  assert.ok(rules.includes("incoming().status == 'pending'"));
+  assert.ok(rules.includes('isSuperAdmin()'));
+  assert.ok(rules.includes('isAuthorizedTeacher()'));
+  assert.ok(rules.includes("'resultEmailSent'"));
+  assert.ok(rules.includes("'resultEmailSentAtMs'"));
+  assert.ok(rules.includes("'resultEmailChannel'"));
+  assert.ok(blueprint.entities.TopicSubmission.properties.resultEmailSent);
+  assert.ok(blueprint.entities.TopicSubmission.properties.resultEmailSentAtMs);
+  assert.ok(blueprint.entities.TopicSubmission.properties.resultEmailChannel);
+  assert.ok(rules.includes('match /verificationRequests/{requestId}'));
+  assert.ok(rules.includes('isValidVerificationRequest(incoming())'));
+  assert.ok(blueprint.firestore['/verificationRequests/{requestId}']);
+  assert.ok(blueprint.entities.VerificationRequest.properties.sentToRequester);
+  assert.ok(blueprint.entities.VerificationRequest.properties.sentCopyToTeacher);
+});

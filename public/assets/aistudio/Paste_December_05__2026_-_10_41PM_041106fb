@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDC 300 BY TEACHER OMULANDO • Online Past-Paper Exam & Marking</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314362b'/%3E%3Cpath d='M16 22c0-2 2-4 4-4h10c2 0 2 2 2 4v24c0-2-2-3-4-3H20c-2 0-4 1-4 3V22zm32 0c0-2-2-4-4-4H34c-2 0-2 2-2 4v24c0-2 2-3 4-3h8c2 0 4 1 4 3V22z' fill='%23f8f7f3'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23c87d28'/%3E%3C/svg%3E" />
+  <style>
+    /* =========================================================
+       1. THEME & BASE STYLES
+    ========================================================== */
+    :root {
+      --primary: #14362b;
+      --secondary: #1f4e3e;
+      --accent: #c87d28;
+      --accent-light: #fdf5eb;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --text: #1c2421;
+      --muted: #4b5853;
+      --border: #dde2df;
+      --success: #1b6b46;
+      --danger: #a62b2b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      user-select: none; /* Anti-copy protection */
+    }
+
+    /* Allow typing inside inputs and answer boxes */
+    input, textarea, select {
+      user-select: text;
+    }
+
+    /* =========================================================
+       2. HEADER & TIMER BAR
+    ========================================================== */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 1.5rem 1.25rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand h1 {
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: #d7e3de;
+    }
+
+    .timer-badge {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1.5px solid var(--accent);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      display: none;
+    }
+
+    .timer-badge.warning {
+      background: var(--danger);
+      border-color: #fff;
+    }
+
+    /* =========================================================
+       3. CONTAINER & CARDS
+    ========================================================== */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(20, 54, 43, 0.04);
+    }
+
+    h2 {
+      color: var(--primary);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--primary);
+      font-size: 0.92rem;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      background: #fff;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--secondary);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: #b06b1e;
+    }
+
+    .notice {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    /* =========================================================
+       4. QUESTION STYLING & MARKING REPORT
+    ========================================================== */
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag {
+      background: #e7efec;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .marks-pill {
+      background: var(--accent-light);
+      color: #8a5010;
+      border: 1px solid var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+    }
+
+    .q-prompt {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .q-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .score-banner {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 1.75rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffd399;
+    }
+
+    .feedback-box {
+      margin-top: 0.85rem;
+      padding: 1rem;
+      border-radius: 6px;
+      background: #f4f7f5;
+      border-left: 4px solid var(--success);
+      font-size: 0.92rem;
+    }
+
+    .feedback-box.low {
+      border-left-color: var(--danger);
+      background: #fdf4f4;
+    }
+
+    .model-list {
+      margin-left: 1.3rem;
+      margin-top: 0.4rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .brand h1 { font-size: 1.2rem; }
+      .card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1f4e3e" stroke="#c87d28" stroke-width="2.5" />
+          <path d="M15 23c0-2.2 1.8-4 4-4h11c1.5 0 2 1.2 2 2.5v23c0-1.5-1.5-2.5-3-2.5H19c-2.2 0-4 1.3-4 3V23zm34 0c0-2.2-1.8-4-4-4H34c-1.5 0-2 1.2-2 2.5v23c0-1.5 1.5-2.5 3-2.5h10c2.2 0 4 1.3 4 3V23z" fill="#f8f7f3" />
+          <path d="M43 13a10 10 0 0 1 8 8" fill="none" stroke="#c87d28" stroke-width="3" stroke-linecap="round" />
+          <circle cx="43" cy="21" r="3.5" fill="#c87d28" />
+        </svg>
+        <div>
+          <h1>TDC 300 BY TEACHER OMULANDO</h1>
+          <p>Online Examination &amp; Automated Marking System (2022/2023 – 2024/2025 Bank)</p>
+        </div>
+      </div>
+      <div id="timerDisplay" class="timer-badge">Time Left: 01:30:00</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         STEP 1: CANDIDATE LOGIN & EXAM SELECTION
+    ========================================================== -->
+    <section id="loginSection" class="card">
+      <h2>Candidate Login &amp; Paper Selection</h2>
+      <div class="notice">
+        <strong>Exam Rules:</strong> Duration is <strong>1 Hour 30 Minutes</strong>. Copy-paste and right-click are disabled during the sitting. Write clear points (use bullet lines or numbered points for multi-mark questions so the automated marker awards every valid point).
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="studentName">Full Name</label>
+          <input type="text" id="studentName" placeholder="e.g., Jane Mwangi" required />
+        </div>
+        <div>
+          <label for="regNumber">Registration Number</label>
+          <input type="text" id="regNumber" placeholder="e.g., ED/1234/2023" required />
+        </div>
+        <div>
+          <label for="paperSelect">Select Examination Paper</label>
+          <select id="paperSelect">
+            <option value="ALL">Mixed Past-Paper Revision (Randomized 10 Questions)</option>
+            <option value="2022/2023">MUT Ordinary Exam 2022/2023</option>
+            <option value="2023/2024">MUT Ordinary Exam 2023/2024</option>
+            <option value="2024/2025">MUT Ordinary Exam 2024/2025</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+        <button class="btn" id="startExamBtn">Start Timed Examination</button>
+        <label style="display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-weight: 500; cursor: pointer;">
+          <input type="checkbox" id="practiceMode" checked /> Practice Mode (Allow retakes on this device)
+        </label>
+      </div>
+      <p id="loginError" style="color: var(--danger); font-weight: 600; margin-top: 0.75rem;"></p>
+    </section>
+
+    <!-- =========================================================
+         STEP 2: ACTIVE EXAMINATION PAPER
+    ========================================================== -->
+    <section id="examSection" class="hidden">
+      <div id="questionsContainer"></div>
+      <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <p id="candidateSummary" style="font-weight: 600; color: var(--primary);"></p>
+        <button class="btn btn-accent" id="submitExamBtn">Submit &amp; Mark Examination</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STEP 3: AUTOMATED MARKING & GRADE REPORT
+    ========================================================== -->
+    <section id="resultSection" class="hidden">
+      <div class="score-banner">
+        <div>
+          <p id="resultStudentInfo" style="opacity: 0.9; font-size: 0.95rem;"></p>
+          <h2 style="color: #fff; border: none; margin: 0.25rem 0;">Examination Marking Report</h2>
+          <p id="resultGradeLabel" style="font-weight: 600;"></p>
+        </div>
+        <div style="text-align: right;">
+          <div class="score-big" id="totalScoreDisplay">0 / 0</div>
+          <div id="percentageDisplay" style="font-weight: 700;">0%</div>
+        </div>
+      </div>
+
+      <div id="markedBreakdownContainer"></div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn" onclick="window.print()">Print / Save Marking Sheet (PDF)</button>
+        <button class="btn btn-accent" id="resetBtn">Take Another Paper</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       JAVASCRIPT: QUESTION BANK, SECURITY, TIMER & MARKING ENGINE
+  ========================================================== -->
+  <script>
+    // 1. INTEGRITY CONTROLS (Anti-copy, cut, paste, right-click during exam)
+    let examActive = false;
+    ["copy", "cut", "paste", "contextmenu"].forEach(evt => {
+      document.addEventListener(evt, e => {
+        if (examActive) {
+          e.preventDefault();
+          alert("Copy, paste, and right-click are disabled during an active TDC 300 examination.");
+        }
+      });
+    });
+
+    // 2. COMPLETE MUT TDC 300 PAST PAPER QUESTION & MARKING BANK (2022/2023 - 2024/2025)
+    const QUESTION_BANK = [
+      // --- 2022/2023 PAPER ---
+      {
+        id: "22_1a",
+        paper: "2022/2023",
+        section: "Section A • Q1(a)",
+        marks: 2,
+        question: "Define the term Educational Technology.",
+        criteria: [
+          { keywords: ["systematic", "application", "process", "design", "principles"], label: "Systematic application of scientific/technological knowledge, processes, and principles" },
+          { keywords: ["improve", "facilitate", "teaching", "learning", "instruction", "solve", "evaluate"], label: "To design, implement, evaluate, and improve teaching and learning" }
+        ]
+      },
+      {
+        id: "22_1b",
+        paper: "2022/2023",
+        section: "Section A • Q1(b)",
+        marks: 3,
+        question: "State THREE factors that affect the degree of realism in instructional media.",
+        criteria: [
+          { keywords: ["color", "colour", "black", "white"], label: "Use of colour (colour vs. black-and-white/monochrome)" },
+          { keywords: ["motion", "movement", "still", "static", "animation", "video"], label: "Presence or absence of motion (still vs. moving images)" },
+          { keywords: ["dimension", "3d", "2d", "depth", "flat", "model", "realia"], label: "Dimensionality (two-dimensional flat visuals vs. three-dimensional objects/models)" },
+          { keywords: ["sound", "audio", "silent", "sensory", "senses", "touch", "detail", "resolution"], label: "Addition of sound/multisensory cues and level of visual detail" }
+        ]
+      },
+      {
+        id: "22_1c",
+        paper: "2022/2023",
+        section: "Section A • Q1(c)",
+        marks: 3,
+        question: "Identify THREE reasons why Transaction is the most effective form of classroom communication.",
+        criteria: [
+          { keywords: ["simultaneous", "two-way", "mutual", "both", "exchange"], label: "Simultaneous two-way exchange where teacher and learners send and receive messages concurrently" },
+          { keywords: ["feedback", "immediate", "clarify", "misunderstanding", "adjust"], label: "Provides immediate verbal and non-verbal feedback to clarify misunderstandings on the spot" },
+          { keywords: ["active", "participat", "negotiate", "meaning", "learner-centred", "context"], label: "Promotes active learner participation and shared negotiation of meaning within classroom context" }
+        ]
+      },
+      {
+        id: "22_1d",
+        paper: "2022/2023",
+        section: "Section A • Q1(d)",
+        marks: 3,
+        question: "Enumerate THREE limitations of using a resource person in teaching and learning.",
+        criteria: [
+          { keywords: ["time", "schedule", "timetable", "disrupt", "cancel", "unreliable", "fail"], label: "Scheduling conflicts, timetable disruption, or risk of the guest failing to turn up" },
+          { keywords: ["cost", "expensive", "transport", "honorarium", "allowance", "budget"], label: "Financial cost of transport, hospitality, or allowances" },
+          { keywords: ["pedagog", "level", "digress", "language", "jargon", "curriculum", "objectives"], label: "Lack of pedagogical skills (using complex jargon, digressing, or not matching learners' level)" }
+        ]
+      },
+      {
+        id: "22_1e",
+        paper: "2022/2023",
+        section: "Section A • Q1(e)",
+        marks: 3,
+        question: "State THREE factors why print media are indispensable for instructional purposes.",
+        criteria: [
+          { keywords: ["electricity", "power", "internet", "offline", "network"], label: "Do not require electricity, batteries, or internet connectivity to use" },
+          { keywords: ["pace", "self-paced", "refer", "permanent", "review", "annotate", "notes"], label: "Provide a permanent reference that learners can study and annotate at their own pace" },
+          { keywords: ["portable", "cheap", "inexpensive", "accessible", "easy", "carry"], label: "Highly portable, relatively inexpensive, and familiar to both teachers and learners" }
+        ]
+      },
+      {
+        id: "22_1g",
+        paper: "2022/2023",
+        section: "Section A • Q1(g)",
+        marks: 3,
+        question: "Identify any THREE limitations of distance education.",
+        criteria: [
+          { keywords: ["isolation", "face-to-face", "social", "interaction", "lonely"], label: "Limited face-to-face social interaction leading to learner isolation" },
+          { keywords: ["connectivity", "internet", "power", "electricity", "device", "cost", "digital divide"], label: "High device/data costs, unreliable internet/electricity, and the digital divide" },
+          { keywords: ["practical", "laboratory", "hands-on", "discipline", "feedback", "delay"], label: "Difficulty teaching hands-on practical/lab skills and delayed feedback or self-discipline challenges" }
+        ]
+      },
+      {
+        id: "22_1h",
+        paper: "2022/2023",
+        section: "Section A • Q1(h)",
+        marks: 4,
+        question: "List FOUR advantages of radio broadcast communication in education.",
+        criteria: [
+          { keywords: ["wide", "coverage", "remote", "rural", "mass", "reach", "dispersed"], label: "Wide geographical reach covering remote and rural schools simultaneously" },
+          { keywords: ["cheap", "inexpensive", "affordable", "cost"], label: "Relatively inexpensive to produce, transmit, and receive" },
+          { keywords: ["portable", "battery", "batteries", "electricity", "power"], label: "High portability; receivers can operate on dry cells/batteries without mains electricity" },
+          { keywords: ["expert", "specialist", "imagination", "standard", "quality"], label: "Brings specialist teachers/experts to understaffed schools and stimulates imagination" }
+        ]
+      },
+      {
+        id: "22_1i",
+        paper: "2022/2023",
+        section: "Section A • Q1(i)",
+        marks: 5,
+        question: "Name FIVE broad barriers to effective classroom communication.",
+        criteria: [
+          { keywords: ["physical", "noise", "acoustics", "seating", "lighting", "ventilation"], label: "Physical/environmental barriers (external noise, poor acoustics, lighting, seating)" },
+          { keywords: ["semantic", "language", "jargon", "vocabulary", "pronunciation"], label: "Language and semantic barriers (unfamiliar vocabulary, jargon, ambiguous terms)" },
+          { keywords: ["psychological", "anxiety", "attitude", "interest", "emotion", "stress", "bias"], label: "Psychological barriers (fear, anxiety, negative attitude, low motivation, prejudice)" },
+          { keywords: ["physiological", "hearing", "sight", "vision", "fatigue", "illness", "hunger"], label: "Physiological barriers (hearing/visual impairments, fatigue, illness)" },
+          { keywords: ["cultural", "technological", "overload", "information overload", "feedback"], label: "Cultural differences, technological failure, or information overload" }
+        ]
+      },
+      {
+        id: "22_2",
+        paper: "2022/2023",
+        section: "Section B • Q2",
+        marks: 15,
+        question: "Discuss FIVE impediments to integrating Information Communication Technology (ICT) in Education (3 marks per well-explained point).",
+        criteria: [
+          { keywords: ["infrastructure", "electricity", "power", "internet", "connectivity", "bandwidth", "hardware"], label: "Inadequate ICT infrastructure, unreliable electricity, and poor internet connectivity (3 marks)" },
+          { keywords: ["cost", "funding", "budget", "expensive", "maintenance", "software"], label: "High initial cost of hardware/software and ongoing maintenance/licensing expenses (3 marks)" },
+          { keywords: ["teacher", "training", "skill", "competence", "literacy", "attitude", "resistance"], label: "Inadequate teacher ICT training, low digital competence, and technophobia/resistance to change (3 marks)" },
+          { keywords: ["digital divide", "equity", "rural", "urban", "access", "home"], label: "Digital divide and unequal access between urban and rural institutions/learners (3 marks)" },
+          { keywords: ["policy", "curriculum", "security", "cyber", "content", "local", "support"], label: "Lack of technical support staff, insufficient localized digital content, and weak policy implementation (3 marks)" }
+        ]
+      },
+      {
+        id: "22_4",
+        paper: "2022/2023",
+        section: "Section B • Q4",
+        marks: 15,
+        question: "Examine FIVE steps of utilization of media and other resources in systematic instructional planning (3 marks each).",
+        criteria: [
+          { keywords: ["preview", "check", "review", "suitability", "accuracy"], label: "1. Preview the media/materials beforehand to verify accuracy, relevance, and suitability (3 marks)" },
+          { keywords: ["prepare the media", "prepare materials", "equipment", "test", "assemble", "cue"], label: "2. Prepare the media/materials and test all required equipment/software before class (3 marks)" },
+          { keywords: ["environment", "classroom", "seating", "lighting", "power", "screen", "acoustics"], label: "3. Prepare the learning environment (seating arrangement, lighting, ventilation, power, screen visibility) (3 marks)" },
+          { keywords: ["prepare the learners", "prepare learners", "orient", "objectives", "introduce", "motivate"], label: "4. Prepare the learners by stating objectives, arousing interest, and highlighting what to observe (3 marks)" },
+          { keywords: ["present", "provide", "experience", "deliver", "control", "engage", "follow-up"], label: "5. Provide the learning experience (present smoothly, maintain control/pace, and engage learners) (3 marks)" }
+        ]
+      },
+
+      // --- 2023/2024 PAPER ---
+      {
+        id: "23_1a",
+        paper: "2023/2024",
+        section: "Section A • Q1(a)",
+        marks: 2,
+        question: "Define the term communication as used in teaching and learning.",
+        criteria: [
+          { keywords: ["process", "transmitting", "sharing", "exchanging", "creating"], label: "A continuous two-way process of creating, transmitting, and exchanging ideas, skills, or meanings" },
+          { keywords: ["teacher", "learner", "understanding", "feedback", "meaning"], label: "Between teacher and learners to achieve shared understanding and learning outcomes" }
+        ]
+      },
+      {
+        id: "23_1b",
+        paper: "2023/2024",
+        section: "Section A • Q1(b)",
+        marks: 4,
+        question: "Enumerate FOUR relationships between verbal and non-verbal communication in instruction.",
+        criteria: [
+          { keywords: ["reinforce", "complement", "support", "emphasize", "strengthen"], label: "Complementing/reinforcing: Non-verbal cues (gestures, tone) strengthen spoken words" },
+          { keywords: ["substitute", "replace", "instead", "nod", "silence"], label: "Substituting: Non-verbal actions (nodding, pointing, raised hand) replace spoken words" },
+          { keywords: ["regulate", "control", "turn", "pace", "flow", "pause"], label: "Regulating: Eye contact, pauses, and gestures control classroom turn-taking and pacing" },
+          { keywords: ["contradict", "accent", "highlight", "conflict", "emphasis"], label: "Accenting or contradicting: Stressing key ideas or revealing true attitudes when words conflict with body language" }
+        ]
+      },
+      {
+        id: "23_1c",
+        paper: "2023/2024",
+        section: "Section A • Q1(c)",
+        marks: 2,
+        question: "Identify TWO skills of visual literacy in learning.",
+        criteria: [
+          { keywords: ["interpret", "read", "decode", "analyse", "analyze", "understand", "evaluate"], label: "Decoding/interpreting and critically evaluating visual messages (charts, diagrams, maps)" },
+          { keywords: ["create", "encode", "design", "produce", "draw", "communicate"], label: "Encoding/creating effective visual representations to communicate ideas" }
+        ]
+      },
+      {
+        id: "23_1d",
+        paper: "2023/2024",
+        section: "Section A • Q1(d)",
+        marks: 5,
+        question: "State FIVE differences between print and non-print media.",
+        criteria: [
+          { keywords: ["form", "format", "paper", "text", "audio", "video", "digital", "3d"], label: "Form: Print uses ink on paper/text, whereas non-print uses audio, video, digital, or 3D formats" },
+          { keywords: ["electricity", "power", "hardware", "device", "equipment"], label: "Power/Equipment: Print requires no electricity or playback hardware, whereas non-print often does" },
+          { keywords: ["motion", "dynamic", "static", "still", "sound"], label: "Dynamism: Print is static/silent, whereas non-print supports motion, animation, and sound" },
+          { keywords: ["update", "edit", "reprint", "storage", "space"], label: "Updating & Storage: Print requires reprinting and physical shelf space; digital non-print updates easily" },
+          { keywords: ["literacy", "interaction", "interactive", "feedback"], label: "Literacy & Interactivity: Print demands reading literacy and is passive; non-print offers high interactivity" }
+        ]
+      },
+      {
+        id: "23_1e",
+        paper: "2023/2024",
+        section: "Section A • Q1(e)",
+        marks: 4,
+        question: "List FOUR advantages for the teacher in making their own materials for teaching.",
+        criteria: [
+          { keywords: ["tailor", "custom", "level", "needs", "learner", "objective", "syllabus"], label: "Tailored directly to specific lesson objectives, local curriculum, and learners' entry level" },
+          { keywords: ["cheap", "cost", "inexpensive", "local", "improvise", "save"], label: "Cost-effective through improvisation with locally available, low-cost materials" },
+          { keywords: ["relevant", "cultural", "familiar", "context", "local"], label: "Culturally and contextually relevant using examples familiar to students" },
+          { keywords: ["creativity", "skill", "professional", "update", "modify", "flexible"], label: "Enhances teacher creativity/professional growth and allows easy modification or updating" }
+        ]
+      },
+      {
+        id: "23_1f",
+        paper: "2023/2024",
+        section: "Section A • Q1(f)",
+        marks: 3,
+        question: "Identify THREE reasons for using instructional resources for teaching and learning.",
+        criteria: [
+          { keywords: ["concrete", "abstract", "clarify", "understand", "concept"], label: "Makes abstract concepts concrete and easier to understand" },
+          { keywords: ["motivat", "interest", "attention", "engage", "active"], label: "Captures learner attention, sustains motivation, and promotes active participation" },
+          { keywords: ["memory", "retention", "recall", "senses", "multisensory", "individual"], label: "Improves memory retention through multisensory learning and caters to individual differences" }
+        ]
+      },
+      {
+        id: "23_1g",
+        paper: "2023/2024",
+        section: "Section A • Q1(g)",
+        marks: 5,
+        question: "Enumerate FIVE ways through which computers can enhance education.",
+        criteria: [
+          { keywords: ["research", "internet", "information", "database", "e-book", "oer"], label: "Facilitating rapid access to global research, e-books, databases, and OERs" },
+          { keywords: ["individual", "self-paced", "adaptive", "tutor", "ils"], label: "Supporting individualized, self-paced learning through tutorials and Integrated Learning Systems" },
+          { keywords: ["simulation", "vr", "virtual", "multimedia", "animation", "visual"], label: "Simulating dangerous, expensive, or complex experiments via multimedia and VR" },
+          { keywords: ["assessment", "test", "quiz", "mark", "grade", "feedback", "record"], label: "Automating testing, marking, immediate feedback, and student record management" },
+          { keywords: ["distance", "collaborat", "communication", "lms", "online"], label: "Enabling distance learning, LMS course delivery, and teacher-learner collaboration" }
+        ]
+      },
+      {
+        id: "23_1h",
+        paper: "2023/2024",
+        section: "Section A • Q1(h)",
+        marks: 5,
+        question: "Identify FIVE characteristics of distance education.",
+        criteria: [
+          { keywords: ["separation", "physical", "distance", "apart", "time"], label: "Physical (and often temporal) separation between teacher and learner" },
+          { keywords: ["institution", "organis", "organiz", "accredited", "structured"], label: "Influence of an accredited educational organisation in planning and accreditation" },
+          { keywords: ["media", "print", "online", "radio", "technology", "module"], label: "Use of technical/instructional media (print, online, broadcast) to carry course content" },
+          { keywords: ["two-way", "communication", "feedback", "tutor", "support"], label: "Provision of two-way communication and learner support systems" },
+          { keywords: ["autonomy", "independent", "flexib", "self-paced", "individual"], label: "High degree of learner autonomy, flexibility, and self-paced individual study" }
+        ]
+      },
+      {
+        id: "23_2a",
+        paper: "2023/2024",
+        section: "Section B • Q2(a)",
+        marks: 10,
+        question: "Describe FIVE characteristics of good instructional graphics (2 marks each).",
+        criteria: [
+          { keywords: ["clarity", "clear", "legible", "readable", "visible", "size"], label: "Clarity and legibility: Large enough text and sharp elements visible from the back of the class (2 marks)" },
+          { keywords: ["simplicity", "simple", "clutter", "concise", "minimal"], label: "Simplicity: Free from unnecessary clutter, focusing only on essential instructional information (2 marks)" },
+          { keywords: ["accuracy", "accurate", "correct", "scale", "proportion", "truthful"], label: "Accuracy: Factual correctness, proper proportions, and distortion-free representation (2 marks)" },
+          { keywords: ["contrast", "colour", "color", "harmony", "attract", "emphasis"], label: "Effective colour and contrast: High figure-ground contrast and purposeful use of colour for emphasis (2 marks)" },
+          { keywords: ["balance", "layout", "alignment", "relevant", "cultural", "appropriate"], label: "Visual balance, relevance to lesson objectives, and cultural appropriateness (2 marks)" }
+        ]
+      },
+      {
+        id: "23_4b",
+        paper: "2023/2024",
+        section: "Section B • Q4(b)",
+        marks: 10,
+        question: "Describe the procedures involved in the FOURTH step ('U' - Utilize Media and Materials) of the ASSURE model (2 marks each).",
+        criteria: [
+          { keywords: ["preview", "review", "check", "examine"], label: "1. Preview the materials: Watch, listen to, or read the resource fully before class to ensure accuracy and appropriateness (2 marks)" },
+          { keywords: ["prepare the materials", "prepare materials", "gather", "equipment", "test", "cue"], label: "2. Prepare the materials: Assemble all items, cue audio/video, and test hardware/software beforehand (2 marks)" },
+          { keywords: ["environment", "room", "seating", "lighting", "power", "visibility"], label: "3. Prepare the environment: Arrange seating, lighting, ventilation, acoustics, and power outlets (2 marks)" },
+          { keywords: ["prepare the learners", "prepare learners", "introduce", "objectives", "warm", "motivate"], label: "4. Prepare the learners: Give an overview, link to prior knowledge, state objectives, and direct attention (2 marks)" },
+          { keywords: ["provide", "present", "experience", "deliver", "manage"], label: "5. Provide the learning experience: Present the media smoothly with effective pacing and active learner engagement (2 marks)" }
+        ]
+      },
+
+      // --- 2024/2025 PAPER ---
+      {
+        id: "24_1a",
+        paper: "2024/2025",
+        section: "Section A • Q1(a)",
+        marks: 6,
+        question: "Define the following terms: (i) Educational technology (2 marks), (ii) Communication (2 marks), (iii) Visual literacy (2 marks).",
+        criteria: [
+          { keywords: ["educational technology", "systematic", "application", "teaching", "learning", "resources"], label: "(i) Educational Technology: Systematic application of technological processes and resources to design, implement, and improve learning (2 marks)" },
+          { keywords: ["communication", "process", "transmitting", "exchanging", "meaning", "feedback"], label: "(ii) Communication: Two-way process of transmitting and interpreting information/meanings between sender and receiver with feedback (2 marks)" },
+          { keywords: ["visual literacy", "interpret", "create", "evaluate", "visual", "images"], label: "(iii) Visual Literacy: Ability to accurately interpret, evaluate, use, and create visual messages (2 marks)" }
+        ]
+      },
+      {
+        id: "24_1b",
+        paper: "2024/2025",
+        section: "Section A • Q1(b)",
+        marks: 3,
+        question: "Outline THREE characteristics of a well-stated instructional objective (ABCD criteria).",
+        criteria: [
+          { keywords: ["observable", "measurable", "behaviour", "behavior", "action", "verb"], label: "States an observable and measurable learner behaviour using specific action verbs" },
+          { keywords: ["condition", "given", "using", "circumstance", "resource"], label: "Specifies the conditions or tools under which the behaviour will be performed" },
+          { keywords: ["degree", "criterion", "standard", "accuracy", "audience", "learner"], label: "Identifies the target audience and minimum acceptable degree/standard of performance" }
+        ]
+      },
+      {
+        id: "24_1c",
+        paper: "2024/2025",
+        section: "Section A • Q1(c)",
+        marks: 3,
+        question: "Briefly explain THREE merits of print instructional media.",
+        criteria: [
+          { keywords: ["electricity", "power", "internet", "offline"], label: "Operates independently of electricity or internet connectivity" },
+          { keywords: ["self-paced", "pace", "permanent", "reference", "review"], label: "Allows self-paced study and serves as a permanent reference for revision" },
+          { keywords: ["portable", "cost", "affordable", "annotate", "highlight"], label: "Portable, affordable, and easy for learners to annotate or underline" }
+        ]
+      },
+      {
+        id: "24_1d",
+        paper: "2024/2025",
+        section: "Section A • Q1(d)",
+        marks: 3,
+        question: "Explain THREE purposes of educational broadcasts.",
+        criteria: [
+          { keywords: ["access", "remote", "rural", "reach", "distance", "extend"], label: "Extending educational access to remote, rural, or underserved learners" },
+          { keywords: ["supplement", "enrich", "curriculum", "expert", "specialist"], label: "Supplementing and enriching classroom instruction with specialist expertise" },
+          { keywords: ["teacher", "development", "lifelong", "awareness", "literacy", "health"], label: "Supporting teacher professional development, lifelong learning, and public awareness" }
+        ]
+      },
+      {
+        id: "24_1e",
+        paper: "2024/2025",
+        section: "Section A • Q1(e)",
+        marks: 6,
+        question: "Describe THREE advantages of using audio-visual media in teaching and learning (2 marks each).",
+        criteria: [
+          { keywords: ["multisensory", "sight", "hearing", "eyes", "ears", "retention", "memory"], label: "Engages both sight and hearing (multisensory learning), significantly improving comprehension and retention (2 marks)" },
+          { keywords: ["motion", "process", "demonstrat", "action", "dynamic", "experiment"], label: "Demonstrates dynamic processes, experiments, and real-world events in motion (2 marks)" },
+          { keywords: ["motivat", "interest", "attention", "distant", "historical", "bring"], label: "Increases learner motivation/attention and brings distant places or historical events into the classroom (2 marks)" }
+        ]
+      },
+      {
+        id: "24_2a",
+        paper: "2024/2025",
+        section: "Section B • Q2(a)",
+        marks: 10,
+        question: "Explain FIVE ways of overcoming radio broadcasting limitations in schools (2 marks each).",
+        criteria: [
+          { keywords: ["record", "replay", "podcast", "audio", "pause", "schedule", "time"], label: "Recording broadcasts (or using podcasts/audio files) for flexible replay, pausing, and timetable alignment (2 marks)" },
+          { keywords: ["visual", "chart", "diagram", "picture", "board", "handout", "print"], label: "Supplementing audio with visual aids such as charts, diagrams, chalkboard notes, and print handouts (2 marks)" },
+          { keywords: ["prepare", "pre-broadcast", "introduce", "vocabulary", "objectives"], label: "Conducting pre-broadcast preparation to introduce key terms, objectives, and listening questions (2 marks)" },
+          { keywords: ["follow-up", "post-broadcast", "discuss", "question", "interactive", "activity"], label: "Organizing active post-broadcast discussions, Q&A, and exercises to overcome one-way delivery (2 marks)" },
+          { keywords: ["battery", "batteries", "solar", "maintenance", "signal", "check"], label: "Using battery/solar-powered receivers and testing signal reception prior to the lesson (2 marks)" }
+        ]
+      },
+      {
+        id: "24_2b",
+        paper: "2024/2025",
+        section: "Section B • Q2(b)",
+        marks: 10,
+        question: "Discuss FIVE benefits of using community resources in teaching and learning (2 marks each).",
+        criteria: [
+          { keywords: ["real", "first-hand", "authentic", "concrete", "theory", "practice"], label: "Bridges classroom theory and real-life practice through authentic, first-hand experiences (2 marks)" },
+          { keywords: ["motivat", "interest", "curiosity", "memorable", "engage"], label: "Boosts learner motivation, curiosity, and long-term memory retention (2 marks)" },
+          { keywords: ["career", "vocation", "role model", "profession", "skill"], label: "Exposes learners to real careers, workplaces, and community role models (2 marks)" },
+          { keywords: ["culture", "indigenous", "local", "heritage", "environment", "preserve"], label: "Promotes appreciation and preservation of local culture, indigenous knowledge, and environment (2 marks)" },
+          { keywords: ["school-community", "partnership", "relationship", "cost", "social"], label: "Strengthens school-community partnerships and provides cost-effective learning opportunities (2 marks)" }
+        ]
+      },
+      {
+        id: "24_4b",
+        paper: "2024/2025",
+        section: "Section B • Q4(b)",
+        marks: 10,
+        question: "Describe FIVE instances that may call for the use of models instead of realia (real objects) for teaching and learning (2 marks each).",
+        criteria: [
+          { keywords: ["large", "huge", "big", "solar system", "mountain", "earth", "building"], label: "1. When the real object is too large to bring into the classroom (e.g., solar system, mountain, dam) (2 marks)" },
+          { keywords: ["small", "tiny", "microscopic", "atom", "cell", "molecule", "virus"], label: "2. When the real object is too small/microscopic to observe clearly with the naked eye (e.g., atom, cell) (2 marks)" },
+          { keywords: ["dangerous", "harmful", "poison", "wild", "explosive", "toxic", "unsafe"], label: "3. When the real object is dangerous or hazardous to learners (e.g., venomous snakes, explosives, live high-voltage circuits) (2 marks)" },
+          { keywords: ["expensive", "cost", "rare", "fragile", "scarce", "unavailable"], label: "4. When the real object is too expensive, rare, or fragile to acquire or handle (e.g., historical artifacts, aircraft engine) (2 marks)" },
+          { keywords: ["internal", "inside", "complex", "hidden", "heart", "eye", "anatomy", "slow", "fast"], label: "5. When internal/hidden structures need to be exposed or processes are too fast/slow to observe in realia (e.g., human heart, volcano) (2 marks)" }
+        ]
+      }
+    ];
+
+    // 3. STATE VARIABLES
+    let activeQuestions = [];
+    let timerInterval = null;
+    let secondsRemaining = 90 * 60; // 1 Hour 30 Minutes
+
+    // Helper: Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 4. START EXAM HANDLER
+    document.getElementById("startExamBtn").addEventListener("click", () => {
+      const name = document.getElementById("studentName").value.trim();
+      const reg = document.getElementById("regNumber").value.trim();
+      const selectedPaper = document.getElementById("paperSelect").value;
+      const practice = document.getElementById("practiceMode").checked;
+      const errorEl = document.getElementById("loginError");
+
+      if (!name || !reg) {
+        errorEl.textContent = "Please enter both your Full Name and Registration Number to proceed.";
+        return;
+      }
+
+      // Single-attempt device lock check (when Practice Mode is unchecked)
+      const lockKey = `tdc300_attempt_${reg.toUpperCase()}_${selectedPaper}`;
+      if (!practice && localStorage.getItem(lockKey)) {
+        errorEl.textContent = `Access Denied: Registration ${reg.toUpperCase()} has already submitted this paper on this device.`;
+        return;
+      }
+
+      errorEl.textContent = "";
+
+      // Filter and randomize questions
+      let pool = selectedPaper === "ALL"
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => q.paper === selectedPaper);
+
+      activeQuestions = selectedPaper === "ALL"
+        ? shuffleArray(pool).slice(0, 10)
+        : shuffleArray(pool);
+
+      renderExamQuestions(name, reg, selectedPaper);
+      startTimer();
+    });
+
+    // 5. RENDER QUESTIONS
+    function renderExamQuestions(name, reg, paper) {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="q-meta">
+            <span class="tag">${q.paper} • ${q.section}</span>
+            <span class="marks-pill">${q.marks} Marks</span>
+          </div>
+          <p class="q-prompt">Question ${idx + 1}: ${q.question}</p>
+          <p class="q-hint">Write each point clearly on a separate line or bullet point.</p>
+          <textarea id="ans_${q.id}" placeholder="Type your answer here..."></textarea>
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById("candidateSummary").textContent =
+        `Candidate: ${name} (${reg.toUpperCase()}) • Paper: ${paper}`;
+
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("resultSection").classList.add("hidden");
+      document.getElementById("examSection").classList.remove("hidden");
+      document.getElementById("timerDisplay").style.display = "block";
+      examActive = true;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 6. COUNTDOWN TIMER (01:30:00)
+    function startTimer() {
+      clearInterval(timerInterval);
+      secondsRemaining = 90 * 60;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerUI();
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          alert("Time is up! Your examination is being submitted and marked automatically.");
+          gradeExamination();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const hrs = String(Math.floor(secondsRemaining / 3600)).padStart(2, "0");
+      const mins = String(Math.floor((secondsRemaining % 3600) / 60)).padStart(2, "0");
+      const secs = String(secondsRemaining % 60).padStart(2, "0");
+      const el = document.getElementById("timerDisplay");
+      el.textContent = `Time Left: ${hrs}:${mins}:${secs}`;
+      if (secondsRemaining <= 300) {
+        el.classList.add("warning");
+      } else {
+        el.classList.remove("warning");
+      }
+    }
+
+    // 7. AUTOMATED POINT-BY-POINT MARKING ENGINE
+    document.getElementById("submitExamBtn").addEventListener("click", () => {
+      if (confirm("Are you sure you want to submit your answers for marking?")) {
+        gradeExamination();
+      }
+    });
+
+    function gradeExamination() {
+      clearInterval(timerInterval);
+      examActive = false;
+      document.getElementById("timerDisplay").style.display = "none";
+
+      const name = document.getElementById("studentName").value.trim();
+      const reg = document.getElementById("regNumber").value.trim().toUpperCase();
+      const selectedPaper = document.getElementById("paperSelect").value;
+      const practice = document.getElementById("practiceMode").checked;
+
+      if (!practice) {
+        localStorage.setItem(`tdc300_attempt_${reg}_${selectedPaper}`, "SUBMITTED");
+      }
+
+      let totalAwarded = 0;
+      let totalPossible = 0;
+      const breakdownEl = document.getElementById("markedBreakdownContainer");
+      breakdownEl.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const rawAnswer = (document.getElementById(`ans_${q.id}`).value || "").trim();
+        const lowerAnswer = rawAnswer.toLowerCase();
+        totalPossible += q.marks;
+
+        // Evaluate each rubric criterion
+        let matchedCriteria = 0;
+        const criteriaResults = q.criteria.map(c => {
+          const hit = c.keywords.some(kw => lowerAnswer.includes(kw.toLowerCase()));
+          if (hit) matchedCriteria++;
+          return { label: c.label, hit };
+        });
+
+        // Calculate proportional mark rounded to nearest 0.5
+        const rawScore = (matchedCriteria / q.criteria.length) * q.marks;
+        const awarded = rawAnswer.length < 5 ? 0 : Math.min(q.marks, Math.round(rawScore * 2) / 2);
+        totalAwarded += awarded;
+
+        const isPass = awarded >= q.marks * 0.5;
+        const itemCard = document.createElement("div");
+        itemCard.className = "card";
+        itemCard.innerHTML = `
+          <div class="q-meta">
+            <span class="tag">${q.paper} • ${q.section}</span>
+            <span class="marks-pill" style="background:${isPass ? '#e3f4ec' : '#fdeaea'}; color:${isPass ? '#145336' : '#8f1d1d'}; border-color:currentColor;">
+              Awarded: ${awarded} / ${q.marks} Marks
+            </span>
+          </div>
+          <p class="q-prompt">Question ${idx + 1}: ${q.question}</p>
+          <p style="margin-top:0.5rem;"><strong>Your Response:</strong> ${rawAnswer ? escapeHTML(rawAnswer).replace(/\n/g, "<br>") : "<em>No answer provided.</em>"}</p>
+          <div class="feedback-box ${isPass ? "" : "low"}">
+            <strong>Marking Scheme &amp; Expected Points:</strong>
+            <ul class="model-list">
+              ${criteriaResults.map(r => `<li>${r.hit ? "✅" : "❌"} ${r.label}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+        breakdownEl.appendChild(itemCard);
+      });
+
+      const pct = totalPossible > 0 ? Math.round((totalAwarded / totalPossible) * 100) : 0;
+      let grade = "E (Fail)";
+      if (pct >= 70) grade = "A (Distinction)";
+      else if (pct >= 60) grade = "B (Credit)";
+      else if (pct >= 50) grade = "C (Pass)";
+      else if (pct >= 40) grade = "D (Bare Pass)";
+
+      document.getElementById("resultStudentInfo").textContent =
+        `Candidate: ${name} • Reg No: ${reg} • Paper: ${selectedPaper}`;
+      document.getElementById("totalScoreDisplay").textContent = `${totalAwarded} / ${totalPossible}`;
+      document.getElementById("percentageDisplay").textContent = `${pct}%`;
+      document.getElementById("resultGradeLabel").textContent = `Grade Classification: ${grade}`;
+
+      document.getElementById("examSection").classList.add("hidden");
+      document.getElementById("resultSection").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
+      }[tag]));
+    }
+
+    // 8. RESET TO TAKE ANOTHER PAPER
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("resultSection").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
